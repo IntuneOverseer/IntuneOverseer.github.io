@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>William Santos · Infraestrutura · Intune · M365 · Automação</title>
+<meta name="description" content="Portfólio de William Santos (KaLeK) — 20 anos em TI: Microsoft 365, Intune, WSUS, Active Directory, Linux e automação. Carreira em formato de jogo.">
+<meta name="author" content="William Santos (KaLeK)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+<style>
+/* Plano: tema claro estilo painel de NOC, menu lateral esquerdo com ícones, carreira como jogo de missões. */
+:root{--bg:#f4f7fb;--card:#fff;--ink:#0f172a;--muted:#4b5568;--line:#e2e8f0;--blue:#2563eb;--blue-s:#e8efff;--teal:#0d9488;--green:#16a34a;--green-s:#e7f7ec;--amber:#b45309;--amber-s:#fff4e0;--red:#dc2626;--violet:#7c3aed;--violet-s:#f1ebff;--pink:#db2777;--side:232px;--r:14px;--sh:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.06)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px}
+.mono{font-family:"JetBrains Mono",Consolas,monospace}
+a{color:var(--blue)}button{font:inherit;cursor:pointer}
+h2{font-size:1.6rem;margin:0 0 .3rem;letter-spacing:-.01em}.kick{font:600 .78rem "JetBrains Mono",monospace;color:var(--blue);letter-spacing:.08em;text-transform:uppercase;margin:0 0 .4rem}
+.sub{color:var(--muted);margin:0 0 1.4rem;max-width:62ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.side{position:fixed;inset:0 auto 0 0;width:var(--side);background:var(--card);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:18px 12px;z-index:20}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 18px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;display:grid;place-items:center;font:700 .95rem "JetBrains Mono",monospace;flex:none}
+.brand b{display:block;font-size:.95rem}.brand small{color:var(--muted);font-size:.75rem}
+.nav{display:flex;flex-direction:column;gap:2px;flex:1}
+.nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;color:var(--muted);text-decoration:none;font-weight:500;font-size:.93rem}
+.nav a svg{width:20px;height:20px;flex:none}
+.nav a:hover{background:var(--bg);color:var(--ink)}
+.nav a.on{background:var(--blue-s);color:var(--blue);font-weight:600}
+.lang{display:flex;gap:4px;background:var(--bg);border-radius:10px;padding:4px;margin-top:8px}
+.lang button{flex:1;border:0;background:transparent;padding:7px 0;border-radius:7px;font-weight:600;font-size:.82rem;color:var(--muted)}
+.lang button.on{background:var(--card);color:var(--blue);box-shadow:var(--sh)}
+.status{display:flex;align-items:center;gap:8px;font-size:.76rem;color:var(--muted);padding:10px 8px 0}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(22,163,74,.5);animation:pulse 2s infinite;flex:none}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}
+main{margin-left:var(--side);position:relative;z-index:1;transition:transform .45s cubic-bezier(.3,1,.4,1)}
+.scene{position:fixed;left:var(--side);right:0;bottom:0;height:300px;z-index:0;pointer-events:none;opacity:.11;color:#1e3a5f}
+.scene svg{position:absolute;right:0;bottom:0;height:100%;width:auto;max-width:100%}
+body::before{content:"";position:fixed;inset:0 0 0 var(--side);z-index:0;pointer-events:none;background-image:radial-gradient(rgba(37,99,235,.09) 1px,transparent 1.2px);background-size:26px 26px}
+.scene .led{animation:led 2.4s steps(1) infinite}.scene .led:nth-child(2n){animation-delay:-.8s}.scene .led:nth-child(3n){animation-delay:-1.6s}
+@keyframes led{50%{opacity:.25}}
+.scene .ln{stroke-dasharray:6 4;animation:ln 3s linear infinite}@keyframes ln{to{stroke-dashoffset:-40}}
+.scene .cur{animation:led 1s steps(1) infinite}
+.scene .sync{transform-origin:742px 92px;animation:spin 8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.palco{position:fixed;left:var(--side);right:0;bottom:0;height:var(--st,0px);z-index:10;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(rgba(37,99,235,.09) 1px,transparent 1.2px) 0 0/26px 26px,var(--bg);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 48px);mask-image:linear-gradient(to bottom,transparent,#000 48px)}
+body.talking .palco{opacity:1}body.talking .scene{z-index:11}
+@media (max-width:900px){.scene{height:170px;opacity:.08}}
+@media (prefers-reduced-motion:reduce){main{transition:none}.scene *{animation:none!important}}
+section{padding:64px clamp(18px,4vw,56px);max-width:1180px}
+@media (max-width:900px){:root{--side:64px}.brand b,.brand small,.nav span,.status span{display:none}.brand{justify-content:center;padding:4px 0 14px}.nav a{justify-content:center;padding:12px 0}.lang{flex-direction:column}.status{justify-content:center}}
+</style>
+<aside class="side" aria-label="Menu">
+  <style>
+  .av{width:58px;height:58px;flex:none;cursor:pointer;border:0;padding:0;background:none;border-radius:50%;position:relative}
+  .av svg{width:100%;height:100%;display:block;overflow:visible}
+  :is(.av,.buddy) .head{animation:bob 4s ease-in-out infinite;transform-origin:50px 70px}
+  @keyframes bob{50%{transform:translateY(-1.2px) rotate(-1deg)}}
+  :is(.av,.buddy) .eyes{animation:blinkE 4.6s infinite;transform-origin:50px 45px}
+  @keyframes blinkE{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+  :is(.av,.buddy) .m{display:none}
+  :is(.av,.buddy)[data-ex=smile] .m-smile,:is(.av,.buddy)[data-ex=grin] .m-grin,:is(.av,.buddy)[data-ex=wow] .m-wow,:is(.av,.buddy)[data-ex=think] .m-think,:is(.av,.buddy)[data-ex=tired] .m-tired,:is(.av,.buddy)[data-ex=wink] .m-grin{display:inline}
+  :is(.av,.buddy) .brl,:is(.av,.buddy) .brr{transition:transform .3s}
+  :is(.av,.buddy)[data-ex=wow] .brl,:is(.av,.buddy)[data-ex=wow] .brr,:is(.av,.buddy)[data-ex=grin] .brl,:is(.av,.buddy)[data-ex=grin] .brr{transform:translateY(-2.4px)}
+  :is(.av,.buddy)[data-ex=think] .brl{transform:translateY(-3px) rotate(-6deg);transform-origin:41px 35px}
+  :is(.av,.buddy)[data-ex=tired] .brl{transform:rotate(-9deg);transform-origin:41px 35px}:is(.av,.buddy)[data-ex=tired] .brr{transform:rotate(9deg);transform-origin:59px 35px}
+  :is(.av,.buddy) .wk{display:none}:is(.av,.buddy)[data-ex=wink] .er{display:none}:is(.av,.buddy)[data-ex=wink] .wk{display:inline}
+  :is(.av,.buddy).talk .mouth{animation:talk .16s ease-in-out infinite alternate;transform-origin:50px 63px}
+  @keyframes talk{to{transform:scaleY(.45)}}
+  .av .hey{position:absolute;right:-2px;bottom:2px;width:14px;height:14px;border-radius:50%;background:var(--green);border:2px solid #fff}
+  .bubble{position:fixed;left:calc(var(--side) + 18px);top:16px;max-width:min(330px,calc(100vw - var(--side) - 36px));background:rgba(255,255,255,.62);border:2.5px solid rgba(15,23,42,.88);border-radius:28px;padding:12px 30px 12px 20px;z-index:60;pointer-events:none;opacity:0;transform:scale(.85);transform-origin:left top;visibility:hidden;transition:opacity .2s,transform .25s cubic-bezier(.3,1.6,.5,1),visibility .2s}
+  .bubble.show{opacity:1;transform:none;visibility:visible}
+  .bubble p{margin:0;font:700 1rem/1.3 "Comic Neue","Comic Sans MS","Chalkboard SE",Inter,sans-serif;text-transform:uppercase;letter-spacing:.02em;color:#0f172a;text-shadow:0 0 2px #fff,0 0 4px #fff,0 0 6px rgba(255,255,255,.9);min-height:1.3em}
+  .bubble .tail{position:absolute;left:-21px;top:16px;width:24px;height:22px;overflow:visible}
+  .bubble button{position:absolute;right:9px;top:6px;border:0;background:none;color:#0f172a;font-size:.8rem;padding:2px;pointer-events:auto;opacity:.6}
+  .bubble button:hover{opacity:1}
+  .bubble.big{top:auto;bottom:198px;left:calc(var(--side) + 130px);transform-origin:left bottom}
+  .bubble.big .tail{left:22px;top:auto;bottom:-21px;transform:rotate(-90deg)}
+  .buddy{position:fixed;left:calc(var(--side) + 4px);bottom:0;width:190px;height:200px;z-index:59;transform:translateY(105%);transition:transform .5s cubic-bezier(.3,1.4,.5,1);border:0;background:none;padding:0;cursor:pointer}
+  .buddy.up{transform:none}
+  .buddy svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 8px 18px rgba(15,23,42,.25))}
+  .buddy .arm{transform-origin:146px 128px;animation:wave 1s ease-in-out infinite alternate}
+  @keyframes wave{from{transform:rotate(-14deg)}to{transform:rotate(12deg)}}
+  @media (max-width:900px){.bubble.big{left:calc(var(--side) + 96px);bottom:170px}.buddy{width:150px;height:158px}}
+  .mute{border:1px solid var(--line);background:var(--card);border-radius:8px;font-size:.75rem;color:var(--muted);padding:4px 8px;margin-top:6px}
+  @media (max-width:900px){.av{width:44px;height:44px}.brand{flex-direction:column;gap:6px}.mute{padding:2px 6px}.mute span{display:none}}
+  </style>
+  <div class="brand">
+    <button class="av" id="av" data-ex="smile" aria-label="Avatar do William — clique para conversar">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <defs><linearGradient id="avbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#0d9488"/></linearGradient><clipPath id="avc"><circle cx="50" cy="50" r="49"/></clipPath></defs>
+        <circle cx="50" cy="50" r="49" fill="url(#avbg)"/>
+        <g clip-path="url(#avc)">
+          <path d="M12 104C14 82 30 74 50 74s36 8 38 30z" fill="#1e3a5f"/>
+          <path d="M43 74l7 11 7-11z" fill="#fff"/><path d="M48.5 80h3l1.5 16h-6z" fill="#2563eb"/>
+          <g class="head">
+            <rect x="43" y="62" width="14" height="13" fill="#c48d65"/>
+            <ellipse cx="28" cy="49" rx="4" ry="6" fill="#d6a37c"/><ellipse cx="72" cy="49" rx="4" ry="6" fill="#d6a37c"/>
+            <ellipse cx="50" cy="46" rx="22" ry="25" fill="#e2b590"/>
+            <path d="M27 43C24 24 36 15 50 16c16-1 27 8 23 27-2-8-7-12-13-13-5 3-15 3-20-1-6 1-11 6-13 14z" fill="#2a1b12"/>
+            <path d="M38 19c4-4 12-5 18-2-6 0-11 2-14 6z" fill="#3d2a1d"/>
+            <path d="M28 47c0 15 8 26 22 26s22-11 22-26c-2 8-6 12-10 12-4-3-20-3-24 0-4 0-8-4-10-12z" fill="#3b2a1f"/>
+            <path d="M40 59.5c4-4.8 16-4.8 20 0-4-1.6-16-1.6-20 0z" fill="#2a1b12"/>
+            <g class="mouth">
+              <path class="m m-smile" d="M44.5 62.5Q50 66.5 55.5 62.5" fill="none" stroke="#f0c2ad" stroke-width="2" stroke-linecap="round"/>
+              <path class="m m-grin" d="M43.5 61.5Q50 70 56.5 61.5z" fill="#fff" stroke="#5b2b20" stroke-width="1.5" stroke-linejoin="round"/>
+              <ellipse class="m m-wow" cx="50" cy="63.5" rx="2.8" ry="3.4" fill="#5b2b20" stroke="#f0c2ad" stroke-width="1"/>
+              <path class="m m-think" d="M45.5 63.5L54.5 62.3" fill="none" stroke="#f0c2ad" stroke-width="2" stroke-linecap="round"/>
+              <path class="m m-tired" d="M45 64Q50 61.6 55 64" fill="none" stroke="#f0c2ad" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <g class="eyes">
+              <g class="el"><ellipse cx="41" cy="45" rx="3.6" ry="2.8" fill="#fff"/><circle class="pp" cx="41" cy="45" r="1.8" fill="#2a1b12"/></g>
+              <g class="er"><ellipse cx="59" cy="45" rx="3.6" ry="2.8" fill="#fff"/><circle class="pp" cx="59" cy="45" r="1.8" fill="#2a1b12"/></g>
+              <path class="wk" d="M55.5 45.5q3.5-2.6 7 0" fill="none" stroke="#2a1b12" stroke-width="1.8" stroke-linecap="round"/>
+            </g>
+            <g fill="rgba(255,255,255,.16)" stroke="#111827" stroke-width="2.2"><rect x="33" y="39.5" width="16" height="11.5" rx="4"/><rect x="51" y="39.5" width="16" height="11.5" rx="4"/></g>
+            <path d="M49 44.2h2M33 43.5l-5-1.2M67 43.5l5-1.2" stroke="#111827" stroke-width="2.2" stroke-linecap="round"/>
+            <path class="brl" d="M35 36.5Q41 33 47.5 35.8" fill="none" stroke="#2a1b12" stroke-width="2.6" stroke-linecap="round"/>
+            <path class="brr" d="M52.5 35.8Q59 33 65 36.5" fill="none" stroke="#2a1b12" stroke-width="2.6" stroke-linecap="round"/>
+          </g>
+        </g>
+      </svg>
+      <i class="hey"></i>
+    </button>
+    <div><b>William Santos</b><small>KaLeK · Infra</small><br><button class="mute" id="mute">🔊 <span data-i="av_on">Avatar ligado</span></button></div>
+  </div>
+  <div class="bubble" id="bub" role="status" aria-live="polite"><svg class="tail" viewBox="0 0 24 22" aria-hidden="true"><path d="M24 3 2 11l22 8" fill="rgba(255,255,255,.62)" stroke="rgba(15,23,42,.88)" stroke-width="2.5" stroke-linejoin="round"/></svg><p id="bubT"></p><button id="bubX" aria-label="Fechar">✕</button></div>
+  <button class="buddy" id="buddy" data-ex="grin" aria-label="William acenando — clique para outra história">
+    <svg viewBox="0 0 200 210" aria-hidden="true">
+      <path d="M36 214C38 136 66 106 100 106s62 30 64 108z" fill="#1e3a5f"/>
+      <path d="M88 106l12 18 12-18z" fill="#fff"/><path d="M97 116h6l3 50h-12z" fill="#2563eb"/>
+      <path d="M58 136c-10 18-12 40-8 70" stroke="#1e3a5f" stroke-width="22" stroke-linecap="round" fill="none"/>
+      <g class="arm"><path d="M146 130c14-14 24-30 30-50" stroke="#1e3a5f" stroke-width="20" stroke-linecap="round" fill="none"/><circle cx="178" cy="72" r="11" fill="#e2b590"/><path d="M170 64v-9M176 62v-11M182 62v-10M188 66v-8" stroke="#e2b590" stroke-width="5" stroke-linecap="round"/></g>
+      <g id="buddyHead" transform="translate(40 12) scale(1.2)"></g>
+    </svg>
+  </button>
+  <nav class="nav" id="nav">
+    <a href="#inicio" data-sec="inicio" title="Início"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg><span data-i="nav_home">Início</span></a>
+    <a href="#sobre" data-sec="sobre" title="Sobre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span data-i="nav_about">Sobre</span></a>
+    <a href="#skills" data-sec="skills" title="Skills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/></svg><span data-i="nav_skills">Skills</span></a>
+    <a href="#carreira" data-sec="carreira" title="Carreira"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4M8 10v4"/><circle cx="15.5" cy="11" r="1"/><circle cx="18" cy="13.5" r="1"/><path d="M7 5h10a5 5 0 0 1 5 5v2a5 5 0 0 1-5 5c-1.5 0-2.5-1-3.5-2h-3c-1 1-2 2-3.5 2a5 5 0 0 1-5-5v-2a5 5 0 0 1 5-5z"/></svg><span data-i="nav_career">Carreira (jogo)</span></a>
+    <a href="#projetos" data-sec="projetos" title="Projetos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><span data-i="nav_projects">Projetos</span></a>
+    <a href="#hobbies" data-sec="hobbies" title="Hobbies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M3.5 15.5c-1.6 2.6-1.4 4.4 0 5 2.2 1 8-2.4 12.7-7.2S22.5 4.6 20.5 3.5c-.6-.4-2.4-.2-5 1.4"/></svg><span data-i="nav_hob">Hobbies</span></a>
+    <a href="#formacao" data-sec="formacao" title="Formação"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg><span data-i="nav_edu">Formação</span></a>
+    <a href="#contato" data-sec="contato" title="Contato"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-i="nav_contact">Contato</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Idioma / Language"><button id="lPT" class="on">PT</button><button id="lEN">EN</button></div>
+  <div class="status"><i class="dot"></i><span data-i="avail_short">Disponível</span></div>
+</aside>
+
+<!-- cenário de fundo discreto -->
+<div class="scene" aria-hidden="true"><svg viewBox="0 0 900 300" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<rect x="40" y="40" width="230" height="130" rx="8"/><path class="ln" d="M58 140l34-30 30 18 36-44 32 26 30-34 28 20"/><path d="M58 152h194"/>
+<rect x="600" y="70" width="110" height="200" rx="6"/><path d="M616 100h78M616 134h78M616 168h78M616 202h78M616 236h78"/>
+<g fill="currentColor" stroke="none"><circle class="led" cx="690" cy="90" r="4"/><circle class="led" cx="690" cy="124" r="4"/><circle class="led" cx="690" cy="158" r="4"/><circle class="led" cx="690" cy="192" r="4"/><circle class="led" cx="690" cy="226" r="4"/><circle class="led" cx="676" cy="226" r="4"/></g>
+<path d="M300 222h270M320 222v70M550 222v70"/>
+<rect x="380" y="150" width="120" height="70" rx="6"/><path d="M366 222l14-2M514 222l-14-2"/><path d="M400 172l-10 10 10 10M480 172l10 10-10 10M446 168l-12 28"/><path class="cur" d="M412 204h14"/>
+<circle cx="330" cy="120" r="20"/><path d="M322 116h0M338 116h0"/><path d="M296 222c0-40 14-72 34-72s34 28 40 46l20 18"/>
+<path d="M790 222c-12 0-22-8-22-20s10-20 22-20c2-14 14-24 28-24 16 0 28 12 28 28 10 0 18 8 18 18s-8 18-18 18z"/>
+<g class="sync"><path d="M728 92a14 14 0 0 1 24-10M756 92a14 14 0 0 1-24 10"/><path d="M752 74v8h-8M732 110v-8h8"/></g>
+<path d="M820 292v-50M808 292h24M812 262c-16-6-18-24-10-30 8 6 12 18 10 30zM828 262c16-6 18-24 10-30-8 6-12 18-10 30z"/>
+<path d="M20 292h860"/>
+</svg></div>
+<div class="palco" aria-hidden="true"></div>
+<main>
+<style>
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding-top:56px}
+.term{display:inline-block;background:#0f172a;color:#cbd5e1;border-radius:10px;padding:10px 14px;font-size:.82rem;margin-bottom:18px}
+.term .p{color:#4ade80}.term .c{color:#64748b}
+.cur{display:inline-block;width:8px;height:1em;background:#4ade80;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero h1{font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.05;margin:0 0 .5rem;letter-spacing:-.025em}
+.role{font-weight:600;color:var(--blue);margin:0 0 1rem;font-size:1.05rem}
+.lead{color:var(--muted);font-size:1.05rem;max-width:56ch;margin:0 0 1.2rem}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--green-s);color:#166534;font-weight:600;font-size:.85rem;padding:6px 12px;border-radius:999px;margin-bottom:1.3rem}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{border:0;border-radius:11px;padding:12px 18px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-size:.95rem;line-height:1.2}
+.btn.pri{background:var(--blue);color:#fff;box-shadow:0 6px 18px rgba(37,99,235,.25)}.btn.pri:hover{background:#1d4ed8}
+.btn.sec{background:var(--card);color:var(--ink);border:1px solid var(--line)}.btn.sec:hover{border-color:var(--blue);color:var(--blue)}
+.ill{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);padding:10px}
+.ill svg{width:100%;height:auto;display:block}
+.draw{stroke-dasharray:420;stroke-dashoffset:420;animation:draw 5s linear infinite}
+@keyframes draw{to{stroke-dashoffset:0}}
+.bl{animation:blink 1.4s steps(1) infinite}.bl2{animation:blink 2.2s steps(1) infinite}
+.flo{animation:flo 4s ease-in-out infinite}.flo2{animation:flo 5s ease-in-out infinite reverse}
+@keyframes flo{50%{transform:translateY(-6px)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;border-top:3px solid var(--blue)}
+.stat:nth-child(2){border-top-color:var(--teal)}.stat:nth-child(3){border-top-color:var(--violet)}.stat:nth-child(4){border-top-color:var(--amber)}
+.stat b{display:block;font-size:1.6rem;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:.86rem}
+@media (max-width:1050px){.hero{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+<section id="inicio" class="hero" style="max-width:1180px">
+  <div>
+    <div class="term mono"><span class="p">$</span> whoami<br>william.santos <span class="c"># KaLeK</span> <span class="cur"></span></div>
+    <h1>William Santos</h1>
+    <p class="role" data-i="role">Analista de Infraestrutura · Microsoft 365 · Intune · WSUS · Linux · Automação</p>
+    <p class="lead" data-i="lead">20 anos mantendo ambientes de TI no ar. Cuido de Microsoft 365, Intune, WSUS e Active Directory, administro frotas Linux em escala e transformo processo manual em automação confiável — sempre com laboratório, piloto e rollback antes de produção.</p>
+    <div class="badge"><i class="dot"></i><span data-i="avail">Disponível para novos desafios · São Paulo/SP</span></div>
+    <div class="btns">
+      <a class="btn pri" href="#carreira"><span data-i="cta_play">Jogar minha carreira</span> ▶</a>
+      <a class="btn sec" href="#contato" data-i="cta_contact">Falar comigo</a>
+      <a class="btn sec" href="https://github.com/IntuneOverseer" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+  <div class="ill" aria-label="Ilustração: equipe de infraestrutura monitorando painéis num NOC">
+    <svg viewBox="0 0 560 400" role="img">
+      <rect x="0" y="0" width="560" height="400" rx="14" fill="#eef3fb"/>
+      <rect x="0" y="318" width="560" height="82" fill="#e2e8f0"/>
+      <!-- parede de monitores -->
+      <g>
+        <rect x="30" y="28" width="160" height="112" rx="8" fill="#1e293b"/>
+        <text x="42" y="46" fill="#94a3b8" font-size="9" font-family="JetBrains Mono">uptime · 30d</text>
+        <g stroke="#334155" stroke-width="1"><path d="M42 70h136M42 92h136M42 114h136"/></g>
+        <polyline class="draw" fill="none" stroke="#38bdf8" stroke-width="2.5" points="42,110 60,100 76,104 92,86 108,90 124,72 140,78 156,62 178,66"/>
+        <polyline class="draw" style="animation-delay:1.2s" fill="none" stroke="#a78bfa" stroke-width="2" points="42,120 62,116 80,118 98,106 116,110 134,98 152,102 178,90"/>
+        <rect x="200" y="28" width="160" height="112" rx="8" fill="#1e293b"/>
+        <text x="212" y="46" fill="#94a3b8" font-size="9" font-family="JetBrains Mono">endpoints · compliance</text>
+        <path d="M222 104a26 26 0 0 1 52 0" fill="none" stroke="#334155" stroke-width="8"/>
+        <path class="draw" d="M222 104a26 26 0 0 1 48 -10" fill="none" stroke="#4ade80" stroke-width="8"/>
+        <text x="236" y="102" fill="#e2e8f0" font-size="12" font-weight="700" font-family="Inter">98%</text>
+        <g fill="#38bdf8"><rect x="292" y="92" width="10" height="20"/><rect x="306" y="80" width="10" height="32"/><rect x="320" y="86" width="10" height="26"/><rect x="334" y="70" width="10" height="42" fill="#4ade80"/></g>
+        <rect x="370" y="28" width="160" height="112" rx="8" fill="#1e293b"/>
+        <text x="382" y="46" fill="#94a3b8" font-size="9" font-family="JetBrains Mono">alertas · NOC</text>
+        <g font-size="8.5" font-family="JetBrains Mono" fill="#cbd5e1">
+          <circle cx="386" cy="62" r="4" fill="#4ade80"/><text x="396" y="65">srv-web · OK</text>
+          <circle cx="386" cy="80" r="4" fill="#4ade80"/><text x="396" y="83">ad-dc · OK</text>
+          <circle class="bl" cx="386" cy="98" r="4" fill="#fbbf24"/><text x="396" y="101">smtp · fila alta</text>
+          <circle cx="386" cy="116" r="4" fill="#4ade80"/><text x="396" y="119">linux-pdv · OK</text>
+        </g>
+        <path d="M108 140v14M280 140v14M450 140v14" stroke="#94a3b8" stroke-width="4"/>
+      </g>
+      <!-- rack -->
+      <rect x="490" y="176" width="46" height="142" rx="4" fill="#334155"/>
+      <g fill="#475569"><rect x="496" y="184" width="34" height="14" rx="2"/><rect x="496" y="204" width="34" height="14" rx="2"/><rect x="496" y="224" width="34" height="14" rx="2"/><rect x="496" y="244" width="34" height="14" rx="2"/><rect x="496" y="264" width="34" height="14" rx="2"/><rect x="496" y="284" width="34" height="14" rx="2"/></g>
+      <g><circle class="bl" cx="524" cy="191" r="2.5" fill="#4ade80"/><circle class="bl2" cx="524" cy="211" r="2.5" fill="#4ade80"/><circle class="bl" cx="524" cy="231" r="2.5" fill="#38bdf8"/><circle class="bl2" cx="524" cy="251" r="2.5" fill="#4ade80"/><circle class="bl" cx="524" cy="271" r="2.5" fill="#fbbf24"/><circle class="bl2" cx="524" cy="291" r="2.5" fill="#4ade80"/></g>
+      <!-- mesa -->
+      <rect x="20" y="300" width="460" height="14" rx="4" fill="#94a3b8"/>
+      <path d="M40 314v60M460 314v60" stroke="#94a3b8" stroke-width="6"/>
+      <!-- pessoa 1 -->
+      <g><rect x="78" y="268" width="56" height="34" rx="3" fill="#cbd5e1"/><rect x="82" y="271" width="48" height="27" rx="2" fill="#38bdf8" opacity=".55"/>
+      <path d="M62 300c0-30 14-44 34-44s34 14 34 44z" fill="#2563eb"/><circle cx="96" cy="236" r="17" fill="#8d5a3b"/><path d="M79 232c2-14 30-18 34 0-6-6-26-6-34 0z" fill="#1f2937"/></g>
+      <!-- pessoa 2 (em pé, apontando) -->
+      <g><path d="M262 318c0-50 8-70 26-70s26 20 26 70z" fill="#0d9488"/><path d="M300 262l40-70" stroke="#0d9488" stroke-width="11" stroke-linecap="round"/><circle cx="341" cy="188" r="6" fill="#e0ac69"/><circle cx="288" cy="226" r="17" fill="#e0ac69"/><path d="M271 224c0-16 34-20 34 0-4-8-28-10-34 0z" fill="#7c2d12"/></g>
+      <!-- pessoa 3 -->
+      <g><rect x="368" y="268" width="56" height="34" rx="3" fill="#cbd5e1"/><rect x="372" y="271" width="48" height="27" rx="2" fill="#a78bfa" opacity=".55"/>
+      <path d="M180 300c0-30 14-44 34-44s34 14 34 44z" fill="#7c3aed"/><circle cx="214" cy="236" r="17" fill="#c68642"/><path d="M196 238c-2-20 34-26 36-2-2-10-30-12-36 2z" fill="#111827"/>
+      <path d="M352 300c0-30 14-44 34-44s34 14 34 44z" fill="#db2777"/><circle cx="386" cy="236" r="17" fill="#f1c27d"/><path d="M368 240c-4-22 36-28 36-2 0 6-4 14-4 14 2-14-4-18-32-12z" fill="#92400e"/></g>
+      <rect x="186" y="270" width="56" height="32" rx="3" fill="#cbd5e1"/><rect x="190" y="273" width="48" height="25" rx="2" fill="#4ade80" opacity=".5"/>
+      <!-- etiquetas -->
+      <g font-family="Inter" font-size="11" font-weight="600">
+        <g class="flo"><rect x="30" y="160" width="74" height="24" rx="12" fill="#fff" stroke="#e2e8f0"/><circle cx="44" cy="172" r="4" fill="#16a34a"/><text x="53" y="176" fill="#0f172a">Zabbix</text></g>
+        <g class="flo2"><rect x="114" y="176" width="70" height="24" rx="12" fill="#fff" stroke="#e2e8f0"/><circle cx="128" cy="188" r="4" fill="#2563eb"/><text x="137" y="192" fill="#0f172a">Intune</text></g>
+        <g class="flo"><rect x="360" y="160" width="76" height="24" rx="12" fill="#fff" stroke="#e2e8f0"/><circle cx="374" cy="172" r="4" fill="#dc2626"/><text x="383" y="176" fill="#0f172a">Ansible</text></g>
+        <g class="flo2"><rect x="196" y="160" width="62" height="24" rx="12" fill="#fff" stroke="#e2e8f0"/><circle cx="210" cy="172" r="4" fill="#7c3aed"/><text x="219" y="176" fill="#0f172a">M365</text></g>
+      </g>
+    </svg>
+  </div>
+</section>
+<section style="padding-top:0">
+  <div class="stats">
+    <div class="stat"><b>20+</b><span data-i="st1">anos de carreira em TI</span></div>
+    <div class="stat"><b>+18 mil</b><span data-i="st2">dispositivos geridos (WSUS + Intune)</span></div>
+    <div class="stat"><b>~8 mil</b><span data-i="st3">PDVs Linux automatizados com Ansible</span></div>
+    <div class="stat"><b>4</b><span data-i="st4">projetos open source no GitHub</span></div>
+  </div>
+</section>
+
+<style>
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--sh)}
+.about p{margin:0 0 1rem}
+.yaml{background:#0f172a;color:#e2e8f0;border-radius:var(--r);padding:20px;font-size:.86rem;line-height:1.75;overflow-x:auto}
+.yaml .k{color:#7dd3fc}.yaml .s{color:#86efac}.yaml .c{color:#64748b}
+.method{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:.88rem}
+.step b{display:block;font-size:.95rem;margin-bottom:2px}.step i{font-style:normal;font:600 .72rem "JetBrains Mono",monospace;color:var(--violet)}
+@media (max-width:1050px){.about{grid-template-columns:1fr}.method{grid-template-columns:repeat(2,1fr)}}
+</style>
+<section id="sobre">
+  <p class="kick">// cat /etc/sobre</p>
+  <h2 data-i="about_t">Sobre mim</h2>
+  <div class="about">
+    <div class="card">
+      <p data-i="about_p1">Sou analista de infraestrutura com 20 anos de estrada: comecei no help desk em 2006, passei por suporte VIP, NOC e liderança de Service Desk, e hoje atuo na camada de infraestrutura — identidade, endpoints, atualizações e automação.</p>
+      <p data-i="about_p2">Na minha última posição, num grande grupo varejista farmacêutico, fui responsável pela gestão completa do Microsoft 365, do Intune e do WSUS para matriz, centros de distribuição e lojas, além da imagem golden Ubuntu e das correções automatizadas de cerca de 8 mil PDVs Linux.</p>
+      <p data-i="about_p3" style="margin:0">Gosto de construir as ferramentas que faltam: quando um processo é manual e se repete, ele vira sistema. Uso IA generativa como ferramenta de desenvolvimento — eu defino requisitos e critérios de aceite e valido tudo em ambiente real.</p>
+    </div>
+    <pre class="yaml mono"><span class="c"># perfil.yaml</span>
+<span class="k">nome:</span> <span class="s">William Santos</span>
+<span class="k">apelido:</span> <span class="s">KaLeK</span>
+<span class="k">local:</span> <span class="s">São Paulo/SP</span>
+<span class="k">foco:</span>
+  - <span class="s">Microsoft 365 · Entra ID</span>
+  - <span class="s">Intune · WSUS</span>
+  - <span class="s">Active Directory · GPO</span>
+  - <span class="s">Linux · Ansible</span>
+<span class="k">idiomas:</span> <span class="s" id="yLang">[pt: nativo, en: básico]</span>
+<span class="k">método:</span> <span class="s" id="yMet">prova + contraprova</span></pre>
+  </div>
+  <div class="method">
+    <div class="step"><i>01</i><b data-i="m1t">Provar a causa</b><span data-i="m1d">Nada é corrigido por tentativa: a causa precisa de teste objetivo.</span></div>
+    <div class="step"><i>02</i><b data-i="m2t">Rollback pronto</b><span data-i="m2d">Toda mudança nasce com o caminho de volta escrito e testado.</span></div>
+    <div class="step"><i>03</i><b data-i="m3t">Lab → piloto → produção</b><span data-i="m3d">Laboratório, grupo piloto e só então o parque inteiro.</span></div>
+    <div class="step"><i>04</i><b data-i="m4t">Contraprova</b><span data-i="m4d">O sintoma tem que sumir com a correção e voltar sem ela.</span></div>
+  </div>
+</section>
+
+<style>
+.panels{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:12px}
+.ph{display:flex;align-items:center;gap:10px}
+.pic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:1.15rem;flex:none}
+.ph b{font-size:1rem;line-height:1.25}
+.ok{margin-left:auto;display:flex;align-items:center;gap:6px;font:600 .7rem "JetBrains Mono",monospace;color:#166534;background:var(--green-s);padding:4px 8px;border-radius:999px;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.8rem;padding:4px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:#1e293b}
+.spark{height:28px}
+@media (max-width:1050px){.panels{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.panels{grid-template-columns:1fr}}
+</style>
+<section id="skills">
+  <p class="kick">// systemctl status skills</p>
+  <h2 data-i="skills_t">Skills em monitoramento</h2>
+  <p class="sub" data-i="skills_s">Cada painel é um serviço que eu opero no dia a dia. Todos reportando status operacional.</p>
+  <div class="panels" id="panels"></div>
+</section>
+
+<style>
+.game{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);padding:22px}
+.hud{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;margin-bottom:18px}
+.lvl{display:flex;align-items:center;gap:12px}
+.lvlb{width:54px;height:54px;border-radius:14px;background:linear-gradient(135deg,var(--violet),var(--pink));color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.3rem;box-shadow:0 6px 16px rgba(124,58,237,.3)}
+.lvl small{display:block;color:var(--muted);font-size:.75rem}.lvl b{font-size:1rem}
+.xpw{display:flex;flex-direction:column;gap:6px}
+.xpbar{height:14px;background:var(--violet-s);border-radius:999px;overflow:hidden}
+.xpfill{height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--pink),var(--amber));border-radius:999px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.xpt{font:600 .78rem "JetBrains Mono",monospace;color:var(--muted);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.reset{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;font-size:.8rem;color:var(--muted)}
+.noc{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:#fffaf0;border:1px dashed #f5c26b;border-radius:12px;padding:10px 12px;margin-bottom:18px}
+.noc>b{font-size:.82rem;color:var(--amber);margin-right:4px}
+.alert{border:1px solid #f5c26b;background:#fff;border-radius:999px;padding:6px 12px;font-size:.8rem;display:inline-flex;align-items:center;gap:8px;color:var(--ink)}
+.alert i{width:8px;height:8px;border-radius:50%;background:var(--amber);animation:blink 1s steps(1) infinite}
+.alert.done{border-color:#bbf7d0;color:#166534;cursor:default}.alert.done i{background:var(--green);animation:none}
+.map{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;margin-bottom:6px}
+.ph-node{scroll-snap-align:start;flex:0 0 auto;display:flex;align-items:center}
+.ph-btn{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:10px 14px;text-align:left;min-width:150px;max-width:190px;transition:transform .2s,border-color .2s}
+.ph-btn:hover{transform:translateY(-2px)}
+.ph-btn small{display:block;font:600 .68rem "JetBrains Mono",monospace;color:var(--muted)}
+.ph-btn b{display:block;font-size:.86rem;line-height:1.25;margin:2px 0}
+.ph-btn .stars{font-size:.78rem;color:var(--muted)}
+.ph-btn.on{border-color:var(--c);box-shadow:0 6px 18px -6px var(--c)}
+.ph-btn.full .stars{color:var(--green);font-weight:600}
+.link{width:28px;height:3px;background:repeating-linear-gradient(90deg,var(--line) 0 6px,transparent 6px 10px);flex:none}
+.phase-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:8px 0 14px}
+.phase-h h3{margin:0;font-size:1.2rem}.phase-h span{color:var(--muted);font-size:.9rem}
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start}
+.tile{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px;text-align:left;display:flex;gap:10px;align-items:flex-start;transition:border-color .2s,transform .2s;min-width:0}
+.tile:hover{border-color:var(--c);transform:translateY(-1px)}
+.tile.sel{border-color:var(--c);background:color-mix(in srgb,var(--c) 7%,#fff)}
+.tile .em{font-size:1.35rem;line-height:1;flex:none}
+.tile b{display:block;font-size:.84rem;line-height:1.3;overflow-wrap:anywhere}
+.tile small{color:var(--muted);font:600 .7rem "JetBrains Mono",monospace}
+.tile.done small{color:var(--green)}
+.stage{border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-height:420px;background:#fbfcfe}
+.st-h{padding:14px 16px;border-bottom:1px solid var(--line);background:var(--card)}
+.st-h b{display:block;font-size:1.02rem}.st-h p{margin:4px 0 0;color:var(--muted);font-size:.88rem}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.tags span{font-size:.72rem;padding:2px 8px;border-radius:999px;background:var(--blue-s);color:#1e40af;font-weight:600}
+.area{flex:1;padding:16px;display:grid;place-items:center;min-height:190px}
+.log{background:#0f172a;color:#cbd5e1;font:.76rem/1.6 "JetBrains Mono",monospace;padding:10px 14px;height:118px;overflow-y:auto}
+.log .g{color:#4ade80}.log .y{color:#fbbf24}.log .v{color:#c4b5fd}
+.st-f{display:flex;gap:10px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);background:var(--card);flex-wrap:wrap}
+.run{background:var(--c,var(--blue));color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:700;line-height:1.2}
+.run:disabled{opacity:.55;cursor:default}
+.xpinfo{font:600 .78rem "JetBrains Mono",monospace;color:var(--violet)}
+.ach{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
+.medal{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;gap:10px;align-items:center;background:var(--bg);opacity:.55;filter:grayscale(1);transition:all .4s}
+.medal.got{opacity:1;filter:none;background:var(--card);border-color:#fcd34d;box-shadow:0 4px 14px -6px rgba(217,119,6,.5)}
+.medal .em{font-size:1.5rem}.medal b{display:block;font-size:.8rem;line-height:1.25}.medal small{color:var(--muted);font-size:.72rem;line-height:1.3;display:block}
+.disclaim{color:var(--muted);font-size:.78rem;margin:14px 0 0}
+@media (max-width:1050px){.play{grid-template-columns:1fr}.ach{grid-template-columns:repeat(2,minmax(0,1fr))}.hud{grid-template-columns:1fr}}
+@media (max-width:520px){.tiles{grid-template-columns:1fr}.ach{grid-template-columns:1fr}.game{padding:14px}}
+/* animações das missões */
+.a-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;width:100%;max-width:420px}
+.a-grid i{aspect-ratio:1;border-radius:4px;background:#fca5a5;transition:background .25s}.a-grid i.y{background:#fcd34d}.a-grid i.g{background:#4ade80}
+.a-cnt{font:600 .9rem "JetBrains Mono",monospace;margin-top:12px;text-align:center}
+.a-list{width:100%;max-width:420px;display:flex;flex-direction:column;gap:6px}
+.a-list div{display:flex;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:.84rem;transition:all .3s}
+.a-list em{font-style:normal;font:600 .72rem "JetBrains Mono",monospace;padding:2px 8px;border-radius:999px;background:#fee2e2;color:#991b1b;white-space:nowrap}
+.a-list div.fx{opacity:.75}.a-list div.fx span{text-decoration:line-through}.a-list div.fx em{background:var(--green-s);color:#166534}
+.a-rack{display:flex;gap:16px}.a-rack>div{width:96px;background:#334155;border-radius:6px;padding:6px;display:flex;flex-direction:column;gap:4px}
+.a-rack i{height:14px;border-radius:2px;background:#475569;display:flex;align-items:center;justify-content:flex-end;padding-right:5px;transition:background .3s}
+.a-rack i.on{background:#60a5fa}.a-rack i.on::after{content:"";width:5px;height:5px;border-radius:50%;background:#4ade80}
+.a-steps{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:440px}
+.a-steps div{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:#fff;font-size:.84rem;font-weight:600;transition:all .3s}
+.a-steps div::before{content:"○";color:var(--muted)}
+.a-steps div.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff)}.a-steps div.on::before{content:"✔";color:var(--green)}
+.a-q{width:100%;max-width:380px}.a-q .bar{height:22px;background:var(--line);border-radius:6px;overflow:hidden}.a-q .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--amber));transition:width .2s linear}
+.a-tun{display:flex;align-items:center;gap:10px;width:100%;max-width:440px}
+.a-tun .box{border:2px solid var(--line);background:#fff;border-radius:12px;padding:12px;text-align:center;font-size:.8rem;font-weight:600;min-width:92px}
+.a-tun .box span{display:block;font-size:1.5rem}
+.a-tun .wire{flex:1;height:4px;background:repeating-linear-gradient(90deg,var(--c) 0 10px,transparent 10px 18px);background-size:36px 4px;opacity:.25;transition:opacity .4s}
+.a-tun .wire.on{opacity:1;animation:flow .6s linear infinite}@keyframes flow{to{background-position:36px 0}}
+.a-scr{width:280px;height:170px;background:#1e293b;border-radius:10px;position:relative;overflow:hidden;border:6px solid #334155}
+.a-scr .app{position:absolute;inset:10px;background:#e2e8f0;border-radius:4px}
+.a-scr .msg{position:absolute;left:14px;right:14px;top:-80px;background:var(--amber);color:#fff;border-radius:6px;padding:10px;font-size:.78rem;font-weight:700;transition:top .6s cubic-bezier(.2,.8,.2,1);box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.a-rings{position:relative;width:220px;height:220px}
+.a-rings i{position:absolute;border-radius:50%;border:10px solid var(--line);transition:border-color .5s;display:grid;place-items:start center}
+.a-rings i.on{border-color:var(--c)}
+.a-rings b{position:absolute;left:50%;transform:translateX(-50%);font-size:.68rem;background:#fff;padding:0 6px;border-radius:6px;white-space:nowrap}
+.a-lock{text-align:center}.a-lock svg{width:90px}.a-lock .sh{transition:transform .5s;transform-origin:62px 40px}.a-lock.open .sh{transform:translateY(-14px) rotate(-18deg)}
+.a-lock .u{margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:.84rem}
+.a-lock .u em{font-style:normal;font-weight:700;color:var(--red)}.a-lock.open .u em{color:var(--green)}
+</style>
+<section id="carreira" style="--c:#2563eb">
+  <p class="kick">// ./carreira --modo=jogo</p>
+  <h2 data-i="game_t">Minha carreira, em missões</h2>
+  <p class="sub" data-i="game_s">Escolha uma fase (cada empresa é uma fase), clique numa missão e execute. Cada missão mostra na prática o que eu fazia — e vale XP e conquistas.</p>
+  <div class="game">
+    <div class="hud">
+      <div class="lvl"><div class="lvlb" id="lvN">1</div><div><small data-i="level">Nível</small><b id="lvT">—</b></div></div>
+      <div class="xpw"><div class="xpbar"><div class="xpfill" id="xpF"></div></div><div class="xpt"><span id="xpT">0 XP</span><span id="msT">0/0</span></div></div>
+      <button class="reset" id="rst" data-i="reset">↺ Reiniciar jogo</button>
+    </div>
+    <div class="noc" id="noc"></div>
+    <div class="map" id="map" role="tablist"></div>
+    <div class="phase-h" id="phH"></div>
+    <div class="play">
+      <div class="tiles" id="tiles"></div>
+      <div class="stage" id="stage">
+        <div class="st-h"><b id="sT"></b><p id="sD"></p><div class="tags" id="sTags"></div></div>
+        <div class="area" id="area"></div>
+        <div class="log" id="log" aria-live="polite"></div>
+        <div class="st-f"><button class="run" id="run">▶ <span data-i="run">Executar missão</span></button><span class="xpinfo" id="sXP"></span></div>
+      </div>
+    </div>
+    <h3 style="margin:26px 0 0;font-size:1.05rem" data-i="ach_t">Conquistas</h3>
+    <div class="ach" id="ach"></div>
+    <p class="disclaim" data-i="disc">As animações ilustram o tipo de trabalho realizado; nomes, números de tela e servidores são fictícios. Nenhum dado interno de empresa é exibido.</p>
+  </div>
+</section>
+
+<style>
+.projs{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:10px;border-left:4px solid var(--pc)}
+.proj .top{display:flex;align-items:center;gap:10px}.proj .top .em{font-size:1.4rem}
+.proj h3{margin:0;font-size:1.1rem}.proj p{margin:0;color:var(--muted);font-size:.92rem}
+.proj .lab{margin-left:auto;font:600 .68rem "JetBrains Mono",monospace;padding:3px 8px;border-radius:999px;background:var(--green-s);color:#166534;white-space:nowrap}
+.proj .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.proj .acts a{font-size:.84rem;font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:9px;padding:7px 12px;color:var(--ink)}
+.proj .acts a:hover{border-color:var(--blue);color:var(--blue)}
+@media (max-width:800px){.projs{grid-template-columns:1fr}}
+</style>
+<section id="projetos">
+  <p class="kick">// git log --author=KaLeK</p>
+  <h2 data-i="proj_t">Projetos próprios</h2>
+  <p class="sub" data-i="proj_s">Ferramentas que eu idealizei e construí fora do horário de trabalho, abertas no GitHub.</p>
+  <div class="projs" id="projs"></div>
+</section>
+
+<style>
+.hobs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.hob{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh);text-align:left;font:inherit;color:inherit;transition:transform .2s,border-color .2s}
+.hob:hover{transform:translateY(-3px);border-color:var(--hc)}
+.hob .em{font-size:2rem;display:block;margin-bottom:8px}.hob b{display:block;font-size:.98rem;margin-bottom:4px}.hob span{color:var(--muted);font-size:.86rem}
+@media (max-width:1100px){.hobs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.hobs{grid-template-columns:1fr}}
+</style>
+<section id="hobbies">
+  <p class="kick">// cat ~/.hobbies</p>
+  <h2 data-i="hob_t">Fora do trabalho</h2>
+  <p class="sub" data-i="hob_s">O que me recarrega — e de onde saíram vários dos meus projetos. Clique em um card.</p>
+  <div class="hobs" id="hobs"></div>
+</section>
+
+<style>
+.edu{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.edu ul{margin:0;padding-left:18px;color:var(--muted);font-size:.92rem}.edu li{margin:4px 0}
+.edu h3{margin:0 0 8px;font-size:1rem;display:flex;align-items:center;gap:8px}
+@media (max-width:900px){.edu{grid-template-columns:1fr}}
+</style>
+<section id="formacao">
+  <p class="kick">// ls ~/formacao</p>
+  <h2 data-i="edu_t">Formação, cursos e idiomas</h2>
+  <div class="edu" style="margin-top:1.2rem">
+    <div class="card"><h3>🎓 <span data-i="edu_g">Graduação</span></h3><b data-i="edu_deg">Tecnólogo em Redes de Computadores</b><p style="color:var(--muted);margin:.3rem 0 0;font-size:.92rem">Centro Universitário das Faculdades Metropolitanas · 2012–2015</p></div>
+    <div class="card"><h3>📘 <span data-i="edu_c">Cursos</span></h3><ul><li>Microsoft Hyper-V</li><li data-i="c2">Alta Disponibilidade em Máquinas Virtuais</li><li data-i="c3">Storage e Storage Consolidation</li><li data-i="c4">Gestão Ágil com Scrum</li></ul></div>
+    <div class="card"><h3>🌐 <span data-i="edu_l">Idiomas</span></h3><ul><li data-i="l1">Português — nativo</li><li data-i="l2">Inglês — básico</li></ul></div>
+  </div>
+</section>
+
+<style>
+.contact{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:stretch}
+.mail{font:600 clamp(1rem,2.4vw,1.35rem) "JetBrains Mono",monospace;color:var(--ink);word-break:break-all;margin:.4rem 0 1rem}
+.clist{display:flex;flex-direction:column;gap:10px}
+.clist a{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-decoration:none;color:var(--ink);font-weight:600}
+.clist a:hover{border-color:var(--blue);color:var(--blue)}.clist small{display:block;color:var(--muted);font-weight:400;font-size:.8rem}
+footer{margin-left:var(--side);padding:24px clamp(18px,4vw,56px);border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+.toast{position:fixed;right:20px;bottom:20px;opacity:0;visibility:hidden;background:var(--ink);color:#fff;padding:12px 16px;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.25);font-size:.9rem;max-width:320px;transform:translateY(20px);transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s,visibility .3s;z-index:50}
+.toast.show{transform:none;opacity:1;visibility:visible}
+@media (max-width:800px){.contact{grid-template-columns:1fr}}
+</style>
+<section id="contato">
+  <p class="kick">// ping william</p>
+  <h2 data-i="ct_t">Vamos conversar?</h2>
+  <p class="sub" data-i="ct_s">Estou aberto a oportunidades em Microsoft 365, Intune, endpoint management e infraestrutura em São Paulo (presencial, híbrido ou remoto).</p>
+  <div class="contact">
+    <div class="card">
+      <span class="kick" data-i="ct_mail">E-mail</span>
+      <div class="mail" id="mail">lanzzinhos@gmail.com</div>
+      <div class="btns"><a class="btn pri" href="mailto:lanzzinhos@gmail.com" data-i="ct_send">Enviar e-mail</a><button class="btn sec" id="copy" data-i="ct_copy">Copiar e-mail</button></div>
+    </div>
+    <div class="clist">
+      <a href="https://www.linkedin.com/in/william-santos-07399b20/" target="_blank" rel="noopener"><span style="font-size:1.4rem">💼</span><span>LinkedIn<small>linkedin.com/in/william-santos-07399b20</small></span></a>
+      <a href="https://github.com/IntuneOverseer" target="_blank" rel="noopener"><span style="font-size:1.4rem">🐙</span><span>GitHub<small>github.com/IntuneOverseer</small></span></a>
+    </div>
+  </div>
+</section>
+</main>
+<footer><span>© 2026 William Santos (KaLeK) · <span data-i="foot">Desenvolvido por KaLeK</span></span><span class="mono">v0.4.1 · <span class="p" style="color:var(--green)">$</span> exit 0</span></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(()=>{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let L='pt';
+const KEY='kalek-portfolio';
+let S={xp:0,done:[],lang:null,phase:null};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+if(S.lang)L=S.lang;else if(!(navigator.language||'pt').toLowerCase().startsWith('pt'))L='en';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({xp:S.xp,done:S.done,lang:L,phase:S.phase}))}catch(e){}};
+const tx=v=>v&&typeof v==='object'&&'pt' in v?v[L]:v;
+const $=id=>document.getElementById(id);
+const sleep=ms=>new Promise(r=>setTimeout(r,RM?Math.min(ms,60):ms));
+
+const I={
+pt:{nav_home:'Início',nav_about:'Sobre',nav_skills:'Skills',nav_career:'Carreira (jogo)',nav_projects:'Projetos',nav_edu:'Formação',nav_contact:'Contato',avail_short:'Disponível',
+role:'Analista de Infraestrutura · Microsoft 365 · Intune · WSUS · Linux · Automação',
+lead:'20 anos mantendo ambientes de TI no ar. Cuido de Microsoft 365, Intune, WSUS e Active Directory, administro frotas Linux em escala e transformo processo manual em automação confiável — sempre com laboratório, piloto e rollback antes de produção.',
+avail:'Disponível para novos desafios · São Paulo/SP',cta_play:'Jogar minha carreira',cta_contact:'Falar comigo',
+st1:'anos de carreira em TI',st2:'dispositivos geridos (WSUS + Intune)',st3:'PDVs Linux automatizados com Ansible',st4:'projetos open source no GitHub',
+about_t:'Sobre mim',
+about_p1:'Sou analista de infraestrutura com 20 anos de estrada: comecei no help desk em 2006, passei por suporte VIP, NOC e liderança de Service Desk, e hoje atuo na camada de infraestrutura — identidade, endpoints, atualizações e automação.',
+about_p2:'Na minha última posição, num grande grupo varejista farmacêutico, fui responsável pela gestão completa do Microsoft 365, do Intune e do WSUS para matriz, centros de distribuição e lojas, além da imagem golden Ubuntu e das correções automatizadas de cerca de 8 mil PDVs Linux.',
+about_p3:'Gosto de construir as ferramentas que faltam: quando um processo é manual e se repete, ele vira sistema. Uso IA generativa como ferramenta de desenvolvimento — eu defino requisitos e critérios de aceite e valido tudo em ambiente real.',
+m1t:'Provar a causa',m1d:'Nada é corrigido por tentativa: a causa precisa de teste objetivo.',m2t:'Rollback pronto',m2d:'Toda mudança nasce com o caminho de volta escrito e testado.',m3t:'Lab → piloto → produção',m3d:'Laboratório, grupo piloto e só então o parque inteiro.',m4t:'Contraprova',m4d:'O sintoma tem que sumir com a correção e voltar sem ela.',
+skills_t:'Skills em monitoramento',skills_s:'Cada painel é um serviço que eu opero no dia a dia. Todos reportando status operacional.',
+game_t:'Minha carreira, em missões',game_s:'Escolha uma fase (cada empresa é uma fase), clique numa missão e execute. Cada missão mostra na prática o que eu fazia — e vale XP e conquistas.',
+level:'Nível',reset:'↺ Reiniciar jogo',run:'Executar missão',again:'Executar de novo',ach_t:'Conquistas',
+disc:'As animações ilustram o tipo de trabalho realizado; nomes, números de tela e servidores são fictícios. Nenhum dado interno de empresa é exibido.',
+proj_t:'Projetos próprios',proj_s:'Ferramentas que eu idealizei e construí fora do horário de trabalho, abertas no GitHub.',
+edu_t:'Formação, cursos e idiomas',edu_g:'Graduação',edu_deg:'Tecnólogo em Redes de Computadores',edu_c:'Cursos',c2:'Alta Disponibilidade em Máquinas Virtuais',c3:'Storage e Storage Consolidation',c4:'Gestão Ágil com Scrum',edu_l:'Idiomas',l1:'Português — nativo',l2:'Inglês — básico',
+ct_t:'Vamos conversar?',ct_s:'Estou aberto a oportunidades em Microsoft 365, Intune, endpoint management e infraestrutura em São Paulo (presencial, híbrido ou remoto).',ct_mail:'E-mail',ct_send:'Enviar e-mail',ct_copy:'Copiar e-mail',copied:'E-mail copiado ✔',copyfail:'Não deu para copiar — selecione o endereço acima.',foot:'Desenvolvido por KaLeK',
+noc:'🚨 Alertas no NOC:',missions:'missões',pick:'Escolha uma missão à esquerda',pickd:'Cada fase é uma empresa da minha carreira. As missões mostram o que eu fazia lá.',
+done:'concluída',xpg:'XP',unlocked:'Conquista desbloqueada:',levelup:'Subiu de nível!',allclear:'Carreira 100% concluída. Que tal conversarmos? 😄',resetq:'Jogo reiniciado.',
+yLang:'[pt: nativo, en: básico]',yMet:'prova + contraprova',ok:'operacional',demo:'demo ao vivo',repo:'Repositório',site:'Abrir sistema',inter:'Mostro em entrevista',nav_hob:'Hobbies',hob_t:'Fora do trabalho',hob_s:'O que me recarrega — e de onde saíram vários dos meus projetos. Clique em um card.',av_on:'Avatar ligado',av_off:'Avatar mudo',av_mute:'silenciar'},
+en:{nav_home:'Home',nav_about:'About',nav_skills:'Skills',nav_career:'Career (game)',nav_projects:'Projects',nav_edu:'Education',nav_contact:'Contact',avail_short:'Available',
+role:'Infrastructure Analyst · Microsoft 365 · Intune · WSUS · Linux · Automation',
+lead:'20 years keeping IT environments up and running. I manage Microsoft 365, Intune, WSUS and Active Directory, run Linux fleets at scale and turn manual processes into reliable automation — always with lab, pilot and rollback before production.',
+avail:'Open to new opportunities · São Paulo, Brazil',cta_play:'Play my career',cta_contact:'Get in touch',
+st1:'years in IT',st2:'devices managed (WSUS + Intune)',st3:'Linux POS terminals automated with Ansible',st4:'open source projects on GitHub',
+about_t:'About me',
+about_p1:'I am an infrastructure analyst with 20 years in the field: I started in help desk in 2006, went through VIP support, NOC and Service Desk leadership, and today I work on the infrastructure layer — identity, endpoints, updates and automation.',
+about_p2:'In my last role, at a large pharmacy retail group, I was responsible for end-to-end management of Microsoft 365, Intune and WSUS for headquarters, distribution centers and stores, plus the Ubuntu golden image and automated fixes for about 8,000 Linux POS terminals.',
+about_p3:'I like building the tools that are missing: when a process is manual and repetitive, it becomes a system. I use generative AI as a development tool — I define requirements and acceptance criteria and validate everything in a real environment.',
+m1t:'Prove the cause',m1d:'Nothing is fixed by trial and error: the cause needs an objective test.',m2t:'Rollback ready',m2d:'Every change starts with a written, tested way back.',m3t:'Lab → pilot → production',m3d:'Lab first, then a pilot group, only then the whole fleet.',m4t:'Counter-proof',m4d:'The symptom must disappear with the fix and come back without it.',
+skills_t:'Skills under monitoring',skills_s:'Each panel is a service I operate day to day. All reporting operational status.',
+game_t:'My career, as missions',game_s:'Pick a stage (each company is a stage), click a mission and run it. Each mission shows what I actually did — and earns XP and achievements.',
+level:'Level',reset:'↺ Restart game',run:'Run mission',again:'Run again',ach_t:'Achievements',
+disc:'Animations illustrate the kind of work performed; on-screen names, numbers and servers are fictitious. No internal company data is shown.',
+proj_t:'Personal projects',proj_s:'Tools I designed and built outside working hours, open on GitHub.',
+edu_t:'Education, courses and languages',edu_g:'Degree',edu_deg:'Associate Degree in Computer Networks',edu_c:'Courses',c2:'High Availability for Virtual Machines',c3:'Storage and Storage Consolidation',c4:'Agile Management with Scrum',edu_l:'Languages',l1:'Portuguese — native',l2:'English — basic',
+ct_t:"Let's talk?",ct_s:'I am open to opportunities in Microsoft 365, Intune, endpoint management and infrastructure in São Paulo (on-site, hybrid or remote).',ct_mail:'Email',ct_send:'Send email',ct_copy:'Copy email',copied:'Email copied ✔',copyfail:"Couldn't copy — select the address above.",foot:'Built by KaLeK',
+noc:'🚨 NOC alerts:',missions:'missions',pick:'Pick a mission on the left',pickd:'Each stage is a company in my career. Missions show what I did there.',
+done:'completed',xpg:'XP',unlocked:'Achievement unlocked:',levelup:'Level up!',allclear:"Career 100% complete. How about we talk? 😄",resetq:'Game restarted.',
+yLang:'[pt: native, en: basic]',yMet:'proof + counter-proof',ok:'operational',demo:'live demo',repo:'Repository',site:'Open app',inter:'Shown in interviews',nav_hob:'Hobbies',hob_t:'Outside work',hob_s:'What recharges me — and where several of my projects came from. Click a card.',av_on:'Avatar on',av_off:'Avatar muted',av_mute:'mute'}};
+const T=k=>I[L][k]||k;
+
+/* ---------- skills ---------- */
+const PANELS=[
+{em:'☁️',bg:'#e8efff',t:{pt:'Microsoft 365 & Identidade',en:'Microsoft 365 & Identity'},c:['Entra ID','Exchange Online','SharePoint Online','Teams',{pt:'Licenças',en:'Licensing'},'MFA',{pt:'Grupos e caixas compartilhadas',en:'Groups & shared mailboxes'}]},
+{em:'💻',bg:'#e6f6f4',t:{pt:'Gestão de Endpoints',en:'Endpoint Management'},c:['Microsoft Intune','WSUS',{pt:'Anéis de atualização',en:'Update rings'},{pt:'Remediações',en:'Remediations'},{pt:'Apps Win32/.msi',en:'Win32/.msi apps'},'Windows 10/11','COPE / BYOD',{pt:'Modo quiosque',en:'Kiosk mode'}]},
+{em:'🏢',bg:'#f1ebff',t:{pt:'Infraestrutura Windows',en:'Windows Infrastructure'},c:[{pt:'Active Directory multidomínio',en:'Multi-domain Active Directory'},'GPO','Windows Server','Hyper-V','VMware',{pt:'Servidores de arquivos e cotas',en:'File servers & quotas'}]},
+{em:'🐧',bg:'#fff4e0',t:{pt:'Linux em escala',en:'Linux at scale'},c:['Ubuntu 24.04',{pt:'Imagem golden',en:'Golden image'},{pt:'Hardening CIS',en:'CIS hardening'},'Ansible','Bash','apt / USN','SSH + VNC']},
+{em:'⚙️',bg:'#fde8f1',t:{pt:'Automação',en:'Automation'},c:['PowerShell 5.1 / 7','Microsoft Graph','Exchange Online PowerShell','Ansible playbooks','REST APIs',{pt:'Ferramentas web internas',en:'Internal web tools'}]},
+{em:'🛡️',bg:'#fee2e2',t:{pt:'Segurança',en:'Security'},c:['Microsoft Defender for Endpoint',{pt:'Gestão de vulnerabilidades (CVE)',en:'Vulnerability management (CVE)'},{pt:'Investigação de alertas',en:'Alert investigation'},'AppLocker',{pt:'Hardening SMB/NTLM',en:'SMB/NTLM hardening'}]},
+{em:'📈',bg:'#e7f7ec',t:{pt:'Monitoramento & Gestão',en:'Monitoring & Service'},c:['Zabbix','Nagios',{pt:'NOC',en:'NOC'},'GLPI','ServiceNow','ITIL',{pt:'Relatórios e KPIs',en:'Reports & KPIs'}]},
+{em:'🌐',bg:'#e0f2fe',t:{pt:'Redes',en:'Networking'},c:['DNS','DHCP',{pt:'Proxy e firewall',en:'Proxy & firewall'},'VPN GlobalProtect','SMTP relay',{pt:'Tecnólogo em Redes',en:'Networking degree'}]},
+{em:'🧪',bg:'#f1f5f9',t:{pt:'Desenvolvimento assistido por IA',en:'AI-assisted development'},c:['HTML / CSS / JS','Go','Android (APK)',{pt:'Apps desktop Windows',en:'Windows desktop apps'},'Git / GitHub',{pt:'Engenharia reversa (clean-room)',en:'Reverse engineering (clean-room)'}]}];
+function spark(){let p='',x=0;for(let i=0;i<14;i++){p+=`${x},${8+Math.round(Math.random()*16)} `;x+=10}return `<svg class="spark" viewBox="0 0 130 30" preserveAspectRatio="none"><polyline points="${p}" fill="none" stroke="#16a34a" stroke-width="2" stroke-linejoin="round"/></svg>`}
+function renderPanels(){$('panels').innerHTML=PANELS.map(p=>`<div class="panel"><div class="ph"><div class="pic" style="background:${p.bg}">${p.em}</div><b>${tx(p.t)}</b><span class="ok"><i class="dot" style="width:6px;height:6px"></i>${T('ok')}</span></div><div class="chips">${p.c.map(c=>`<span class="chip">${tx(c)}</span>`).join('')}</div>${spark()}</div>`).join('')}
+
+/* ---------- projetos ---------- */
+const PROJ=[
+{em:'🏰',c:'#2563eb',n:'Atalaia Endpoint',d:{pt:'Plataforma open source de gestão e segurança de endpoints no estilo Tanium: inventário, perguntas em tempo real, patch, deploy e vulnerabilidades, com kit de scripts para Windows, Linux, macOS e Ansible.',en:'Open source endpoint management and security platform in the style of Tanium: inventory, real-time questions, patching, deployment and vulnerabilities, with a script kit for Windows, Linux, macOS and Ansible.'},st:{pt:'O Atalaia nasceu de uma vaga que pedia Tanium. Pensei: dá pra fazer algo assim aberto? Em dois dias bem intensos saiu a primeira versão — com tela de login de paladino e tudo ⚔️',en:'Atalaia was born from a job post asking for Tanium. I thought: could I build something like it, open? Two very intense days later the first version was out — paladin login screen included ⚔️'},repo:'https://github.com/IntuneOverseer/Atalaia-Endpoint',site:'https://intuneoverseer.github.io/Atalaia-Endpoint/'},
+{em:'⚡',c:'#db2777',n:'PulseHop',d:{pt:'Otimizador de conexão para jogos online no Windows: testa rotas e DNS, aplica o melhor na placa de rede, ativa modo jogo e detecta a biblioteca de jogos instalada.',en:'Online gaming connection optimizer for Windows: tests routes and DNS, applies the best one to the network adapter, enables game mode and detects the installed game library.'},st:{pt:'O PulseHop é coisa de gamer: queria menos ping nos meus jogos. Regra do projeto: nada simulado, tudo real — rota, DNS e plano de energia testados no meu PC 🎮',en:'PulseHop is a gamer thing: I wanted lower ping in my games. Project rule: nothing simulated, everything real — routes, DNS and power plan tested on my own PC 🎮'},repo:'https://github.com/IntuneOverseer/PulseHop'},
+{em:'📚',c:'#7c3aed',n:'ComicXD',d:{pt:'Leitor gratuito de HQ e mangá para Android, Windows e web, com leitura guiada quadro a quadro, modos mangá e webtoon, atualização automática e editor de metadados.',en:'Free comic and manga reader for Android, Windows and web, with panel-by-panel guided reading, manga and webtoon modes, auto-update and a metadata editor.'},st:{pt:'O ComicXD foi o mais desafiador! Mais de 40 horas só validando a leitura guiada, HQ por HQ, até ela parar de pular balão. As páginas duplas quase me venceram 😅',en:'ComicXD was the toughest one! Over 40 hours just validating guided reading, comic by comic, until it stopped skipping speech balloons. Double pages almost beat me 😅'},repo:'https://github.com/IntuneOverseer/ComicXD'},
+{em:'🔬',c:'#0d9488',n:'Protocolo de Prova',d:{pt:'Protocolo de diagnóstico baseado em prova e contraprova para suporte, engenharia reversa e desenvolvimento assistido por IA. Português e inglês, licença MIT.',en:'Diagnostic protocol based on proof and counter-proof for support, reverse engineering and AI-assisted development. Portuguese and English, MIT license.'},st:{pt:'O Protocolo de Prova é meu jeito de trabalhar no papel. Nasceu de um caso em que eu e a IA fomos enganados por dedução sem teste. Desde então: prova e contraprova, sempre 🔬',en:'Proof Protocol is my way of working, written down. It came from a case where the AI and I were fooled by deduction without testing. Since then: proof and counter-proof, always 🔬'},repo:'https://github.com/IntuneOverseer/protocolo-de-prova'},
+{em:'🧭',c:'#b45309',n:'Endpoint Lab',d:{pt:'Simulador próprio com funções de Intune, Entra ID e Defender (grupos, deploy de apps, scripts, remediações, anéis de atualização e CVEs) com dados fictícios, para demonstrar fluxos ao vivo.',en:'My own simulator with Intune, Entra ID and Defender features (groups, app deployment, scripts, remediations, update rings and CVEs) using fictitious data, to demo workflows live.'},inter:true,st:{pt:'O Endpoint Lab é meu laboratório de bolso: em entrevista eu compartilho a tela e mostro Intune, Entra e Defender funcionando, com dados fictícios. Quer ver? É só me chamar 😉',en:'Endpoint Lab is my pocket lab: in interviews I share my screen and show Intune, Entra and Defender working with fictitious data. Want to see it? Just reach out 😉'}}];
+function renderProjects(){$('projs').innerHTML=PROJ.map((p,k)=>`<article class="proj" style="--pc:${p.c}" data-k="${k}" tabindex="0"><div class="top"><span class="em">${p.em}</span><h3>${p.n}</h3><span class="lab">${p.inter?T('demo'):'open source'}</span></div><p>${tx(p.d)}</p><div class="acts">${p.repo?`<a href="${p.repo}" target="_blank" rel="noopener">🐙 ${T('repo')}</a>`:''}${p.site?`<a href="${p.site}" target="_blank" rel="noopener">▶ ${T('site')}</a>`:''}${p.inter?`<a href="#contato">🎥 ${T('inter')}</a>`:''}</div></article>`).join('')}
+
+/* ---------- jogo ---------- */
+const PH=[
+{id:'next',c:'#0ea5e9',y:'2006–2007',co:'NEXT do Brasil',r:{pt:'Analista de Help Desk Pleno',en:'Mid-level Help Desk Analyst'},cl:'',badge:{em:'📱',n:{pt:'Pioneiro do MDM',en:'MDM Pioneer'}},
+ ms:[
+ {id:'mdm',em:'📱',xp:60,st:{pt:'2006! Gerenciar aparelho móvel corporativo naquela época já era MDM antes de ter esse nome. Foi aí que começou tudo.',en:'2006! Managing corporate mobile devices back then was MDM before it had that name. That is where it all began.'},t:{pt:'Provisionar frota móvel (MDM)',en:'Provision a mobile fleet (MDM)'},d:{pt:'Cadastro e gestão de dispositivos móveis corporativos com políticas de segurança — muito antes de “MDM” virar moda.',en:'Enrolling and managing corporate mobile devices with security policies — long before “MDM” was trendy.'},tg:['MDM','Palm OS'],a:['steps',{pt:['Cadastrar aparelho','Aplicar política','Instalar apps','Entregar ao usuário'],en:['Enroll device','Apply policy','Install apps','Hand over to user']}],lg:{pt:['Conectando aparelho ao console…','Política de senha e bloqueio aplicada','Aparelho pronto e entregue'],en:['Connecting device to console…','Password and lock policy applied','Device ready and delivered']}},
+ {id:'palm',em:'🛠️',xp:40,t:{pt:'Suporte a dispositivos Palm OS',en:'Palm OS device support'},d:{pt:'Diagnóstico e recuperação de aparelhos dos usuários, com sincronização e políticas de segurança.',en:'Diagnosing and recovering user devices, with sync and security policies.'},tg:['Palm OS',{pt:'Sincronização',en:'Sync'}],a:['pipe',{pt:['Diagnosticar','Sincronizar','Validar com o usuário'],en:['Diagnose','Sync','Validate with user']}],lg:{pt:['Chamado recebido: aparelho não sincroniza','Sincronização restabelecida','Usuário validou ✔'],en:['Ticket: device not syncing','Sync restored','User validated ✔']}}]},
+{id:'algar1',c:'#16a34a',y:'2010–2015',co:'Algar Tech',r:{pt:'Analista de Suporte de TI',en:'IT Support Analyst'},cl:{pt:'Clientes do setor público estadual',en:'State public sector clients'},badge:{em:'👔',n:{pt:'Guardião do Suporte VIP',en:'VIP Support Guardian'}},
+ ms:[
+ {id:'vip',em:'👔',xp:60,t:{pt:'Atendimento VIP e presencial',en:'VIP and on-site support'},d:{pt:'Suporte presencial, remoto e VIP em estações e equipamentos, seguindo práticas ITIL.',en:'On-site, remote and VIP support for workstations and equipment, following ITIL practices.'},tg:['ITIL','VIP',{pt:'Presencial',en:'On-site'}],a:['queue',{f:24,l:{pt:'chamados VIP na fila',en:'VIP tickets in queue'}}],lg:{pt:['Fila do dia carregada','Atendimentos priorizados por criticidade','Fila zerada antes do fim do turno'],en:["Today's queue loaded",'Tickets prioritized by criticality','Queue cleared before end of shift']}},
+ {id:'notes',em:'✉️',xp:50,t:{pt:'Lotus Notes, iNotes e Traveler',en:'Lotus Notes, iNotes and Traveler'},d:{pt:'Suporte especializado à plataforma de e-mail e colaboração, incluindo sincronização móvel.',en:'Specialized support for the email and collaboration platform, including mobile sync.'},tg:['Lotus Notes','Notes Traveler','Microsoft 365'],a:['pipe',{pt:['Diagnosticar caixa','Reparar base','Sincronizar Traveler','Confirmar'],en:['Diagnose mailbox','Repair database','Sync Traveler','Confirm']}],lg:{pt:['Usuário sem receber e-mails no celular','Base reparada e replicada','Traveler sincronizando ✔'],en:['User not receiving email on phone','Database repaired and replicated','Traveler syncing ✔']}},
+ {id:'nagios',em:'📡',xp:50,t:{pt:'Monitoramento com Nagios',en:'Monitoring with Nagios'},d:{pt:'Acompanhamento de hosts e serviços e acionamento rápido quando algo saía do verde.',en:'Watching hosts and services and acting fast whenever something left green.'},tg:['Nagios',{pt:'Monitoramento',en:'Monitoring'}],a:['grid',{n:36,tot:120,l:{pt:'hosts em OK',en:'hosts OK'}}],lg:{pt:['Varredura de hosts iniciada','Serviços críticos verificados','Todos os hosts em OK ✔'],en:['Host scan started','Critical services checked','All hosts OK ✔']}}]},
+{id:'algar2',c:'#ea580c',y:'2017–2023',co:'Algar Tech',r:{pt:'Analista de Suporte Pleno · Líder de Service Desk',en:'Support Analyst · Service Desk Lead'},cl:{pt:'Clientes: aviação e banco',en:'Clients: airline and bank'},badge:{em:'🎧',n:{pt:'Comandante do Service Desk',en:'Service Desk Commander'}},
+ ms:[
+ {id:'lead',em:'🎧',xp:80,st:{pt:'Liderar Service Desk me ensinou a explicar coisa técnica para qualquer pessoa — e a manter a calma com a fila cheia.',en:'Leading a Service Desk taught me to explain technical things to anyone — and to keep calm with a full queue.'},t:{pt:'Liderar o Service Desk',en:'Lead the Service Desk'},d:{pt:'Liderança da equipe de atendimento N1/N2 com suporte presencial, remoto e VIP.',en:'Leading the L1/L2 support team with on-site, remote and VIP service.'},tg:[{pt:'Liderança',en:'Leadership'},'N1/N2','ServiceNow'],a:['queue',{f:180,l:{pt:'chamados abertos no ServiceNow',en:'open tickets in ServiceNow'}}],lg:{pt:['Escala do time montada','Chamados distribuídos por skill','Backlog zerado, SLA no verde ✔'],en:['Team schedule set','Tickets routed by skill','Backlog cleared, SLA green ✔']}},
+ {id:'zbx',em:'🖥️',xp:80,t:{pt:'NOC com Zabbix e Nagios',en:'NOC with Zabbix and Nagios'},d:{pt:'Monitoramento 24×7, triagem de alertas e acionamento das equipes certas.',en:'24×7 monitoring, alert triage and escalation to the right teams.'},tg:['Zabbix','Nagios','NOC'],a:['list',{i:[{pt:'Link WAN caído',en:'WAN link down'},{pt:'Disco acima de 90%',en:'Disk above 90%'},{pt:'CPU alta em servidor',en:'High CPU on server'},{pt:'Serviço de impressão parado',en:'Print service stopped'}],s:{pt:'alerta',en:'alert'},o:{pt:'resolvido',en:'resolved'}}],lg:{pt:['4 alertas no painel','Triagem e acionamento das equipes','Painel 100% verde ✔'],en:['4 alerts on the board','Triage and team escalation','Board 100% green ✔']}},
+ {id:'vpn',em:'🔐',xp:70,t:{pt:'Acessos no AD e VPN',en:'AD access and VPN'},d:{pt:'Gestão de acessos no Active Directory, redes, proxy, firewall e VPN GlobalProtect.',en:'Access management in Active Directory, networking, proxy, firewall and GlobalProtect VPN.'},tg:['Active Directory','GlobalProtect',{pt:'Proxy/Firewall',en:'Proxy/Firewall'}],a:['tun',{a:{pt:'Usuário remoto',en:'Remote user'},ai:'🧑‍💻',b:{pt:'Rede corporativa',en:'Corporate network'},bi:'🏢',ok:'VPN GlobalProtect ✔'}],lg:{pt:['Conta liberada no AD','Perfil de VPN aplicado','Túnel estabelecido ✔'],en:['Account enabled in AD','VPN profile applied','Tunnel up ✔']}}]},
+{id:'ik',c:'#7c3aed',y:'2023',co:'iK',r:{pt:'Analista de Suporte Pleno',en:'Mid-level Support Analyst'},cl:{pt:'Cliente: escritório de advocacia',en:'Client: law firm'},badge:{em:'🪪',n:{pt:'Chaveiro Digital',en:'Digital Locksmith'}},
+ ms:[
+ {id:'o365',em:'☁️',xp:70,t:{pt:'Office 365, Azure e MFA',en:'Office 365, Azure and MFA'},d:{pt:'Atendimento N1/N2 em Office 365, Azure, MFA e Active Directory.',en:'L1/L2 support for Office 365, Azure, MFA and Active Directory.'},tg:['Office 365','Azure','MFA'],a:['lock',{u:'ana.souza',a:{pt:'Bloqueada',en:'Locked'},b:{pt:'MFA reconfigurado ✔',en:'MFA re-registered ✔'}}],lg:{pt:['Usuária sem acesso: método MFA perdido','Identidade validada, método redefinido','Acesso restabelecido ✔'],en:['User locked out: MFA method lost','Identity verified, method reset','Access restored ✔']}},
+ {id:'cert',em:'🪪',xp:60,t:{pt:'Certificados digitais A1/A3',en:'A1/A3 digital certificates'},d:{pt:'Instalação e suporte a certificados digitais e sistemas jurídicos.',en:'Installing and supporting digital certificates and legal systems.'},tg:[{pt:'Certificado A1/A3',en:'A1/A3 certificate'},'Token'],a:['steps',{pt:['Driver do token','Importar certificado','Cadeia confiável','Testar assinatura'],en:['Token driver','Import certificate','Trusted chain','Test signing']}],lg:{pt:['Token reconhecido','Certificado importado','Assinatura validada ✔'],en:['Token detected','Certificate imported','Signature validated ✔']}},
+ {id:'prep',em:'💼',xp:50,t:{pt:'Preparar notebooks e smartphones',en:'Prepare laptops and smartphones'},d:{pt:'Preparação de notebooks, smartphones e tablets e apoio às equipes de Infraestrutura e Segurança.',en:'Preparing laptops, smartphones and tablets and supporting Infrastructure and Security teams.'},tg:['Windows','iOS','Android'],a:['grid',{n:24,tot:24,l:{pt:'dispositivos prontos',en:'devices ready'}}],lg:{pt:['Lote de equipamentos recebido','Imagem, apps e políticas aplicadas','Lote entregue ✔'],en:['Equipment batch received','Image, apps and policies applied','Batch delivered ✔']}}]},
+{id:'eng',c:'#0d9488',y:'2023–2025',co:'Engemon IT',r:{pt:'Analista de Suporte Sênior',en:'Senior Support Analyst'},cl:{pt:'Cliente: grande varejo farmacêutico',en:'Client: large pharmacy retailer'},badge:{em:'🔄',n:{pt:'Mestre dos 18 mil',en:'Master of 18k'}},
+ ms:[
+ {id:'wsus',em:'🔄',xp:120,t:{pt:'WSUS + Intune em +18 mil dispositivos',en:'WSUS + Intune across 18k+ devices'},d:{pt:'Patches e conformidade para todo o parque, reduzindo falhas de atualização.',en:'Patching and compliance for the whole fleet, reducing update failures.'},tg:['WSUS','Intune',{pt:'Conformidade',en:'Compliance'}],a:['grid',{n:60,tot:18000,l:{pt:'dispositivos em conformidade',en:'devices compliant'}}],lg:{pt:['Atualizações do mês aprovadas no piloto','Distribuição por grupos','Parque em conformidade ✔'],en:["Month's updates approved in pilot",'Rollout by groups','Fleet compliant ✔']}},
+ {id:'focal',em:'🎯',xp:70,t:{pt:'Ponto focal com o cliente',en:'Client focal point'},d:{pt:'Ponto focal operacional com o cliente e apoio técnico aos analistas plenos e ao Service Desk N1.',en:'Operational focal point with the client and technical backup for mid-level analysts and L1 Service Desk.'},tg:[{pt:'Gestão de cliente',en:'Client management'},'KPIs'],a:['pipe',{pt:['Receber demanda','Priorizar','Orientar o time','Reportar KPI'],en:['Receive request','Prioritize','Guide the team','Report KPI']}],lg:{pt:['Demanda crítica do cliente','Time orientado e executando','Status reportado com KPI ✔'],en:['Critical client request','Team guided and executing','Status reported with KPI ✔']}},
+ {id:'kb',em:'📚',xp:50,t:{pt:'Base de conhecimento',en:'Knowledge base'},d:{pt:'Documentação e base de conhecimento para o time resolver mais rápido, e apoio ao gestor em escalas e KPIs.',en:'Documentation and a knowledge base so the team solves faster, plus support to the manager on schedules and KPIs.'},tg:[{pt:'Documentação',en:'Documentation'},'KB'],a:['list',{i:[{pt:'Erro de atualização do Windows',en:'Windows update error'},{pt:'Reset de senha e MFA',en:'Password and MFA reset'},{pt:'Impressora de loja offline',en:'Store printer offline'},{pt:'App não instala via Intune',en:'App not installing via Intune'}],s:{pt:'sem artigo',en:'no article'},o:{pt:'publicado',en:'published'}}],lg:{pt:['Top 4 problemas recorrentes levantados','Artigos escritos e revisados','Base publicada ✔'],en:['Top 4 recurring issues listed','Articles written and reviewed','KB published ✔']}}]},
+{id:'dpsp',c:'#2563eb',y:'2025–2026',co:'Grupo DPSP',r:{pt:'Analista de Infraestrutura de TI II',en:'IT Infrastructure Analyst II'},cl:{pt:'Drogaria São Paulo e Drogarias Pacheco',en:'Drogaria São Paulo & Drogarias Pacheco'},badge:{em:'🏗️',n:{pt:'Arquiteto da Automação',en:'Automation Architect'}},
+ ms:[
+ {id:'pdv',em:'🐧',xp:150,st:{pt:'Atualizar milhares de PDVs sem parar loja nenhuma: um por vez, pulando quem está desligado, com evidência de antes e depois. Dá frio na barriga, mas funciona 😎',en:'Updating thousands of POS without stopping a single store: one at a time, skipping the offline ones, with before/after evidence. Nerve-racking, but it works 😎'},t:{pt:'Patch em massa de ~8 mil PDVs Linux',en:'Mass patching ~8k Linux POS'},d:{pt:'Correções de segurança do sistema operacional distribuídas com Ansible, um PDV por vez, pulando os inacessíveis e registrando evidência.',en:'OS security fixes rolled out with Ansible, one POS at a time, skipping unreachable ones and recording evidence.'},tg:['Ubuntu 24.04','Ansible','Bash'],a:['grid',{n:60,tot:8000,l:{pt:'PDVs atualizados',en:'POS updated'}}],lg:{pt:['Simulação no laboratório: OK','Piloto em 3 lojas: OK','Lote em andamento, um PDV por vez…'],en:['Lab simulation: OK','Pilot in 3 stores: OK','Batch running, one POS at a time…']}},
+ {id:'cve',em:'🧰',xp:140,st:{pt:'Esse portal eu construí e validei em umas 20 horas, testando primeiro em PDV de laboratório, depois em lojas piloto. Ver o Defender limpar depois foi demais!',en:'I built and validated this portal in about 20 hours, testing on a lab POS first, then pilot stores. Seeing Defender come back clean was awesome!'},t:{pt:'Portal de correção de vulnerabilidades',en:'Vulnerability remediation portal'},d:{pt:'Ferramenta web que criei: importa o relatório do Defender, resolve os pacotes de cada boletim e gera o plano de correção com rollback.',en:'Web tool I built: imports the Defender report, resolves packages for each bulletin and builds the fix plan with rollback.'},tg:['Defender','CVE/USN',{pt:'Ferramenta web',en:'Web tool'}],a:['list',{i:['openssl','libxml2','curl','sudo','glibc'],s:{pt:'vulnerável',en:'vulnerable'},o:{pt:'corrigido',en:'fixed'}}],lg:{pt:['Relatório do Defender importado','Pacotes resolvidos na Canonical','Plano aplicado, contraprova OK ✔'],en:['Defender report imported','Packages resolved against Canonical','Plan applied, counter-proof OK ✔']}},
+ {id:'inv',em:'🗄️',xp:120,st:{pt:'O time vivia em planilhas espalhadas. Juntei tudo num sistema com busca global e backup automático antes de qualquer importação.',en:'The team lived in scattered spreadsheets. I brought it all into one system with global search and automatic backup before every import.'},t:{pt:'Inventário de servidores',en:'Server inventory'},d:{pt:'Sistema que desenvolvi no estilo NetBox para o time de Data Center: importação de planilhas, busca global, histórico e backup automático.',en:'NetBox-style system I built for the Data Center team: spreadsheet import, global search, history and automatic backup.'},tg:['Go','HTTPS',{pt:'Inventário',en:'Inventory'}],a:['rack',{}],lg:{pt:['Planilhas do time importadas','Servidores cadastrados e cruzados','Busca global pronta ✔'],en:["Team spreadsheets imported",'Servers registered and cross-checked','Global search ready ✔']}},
+ {id:'mfa',em:'🔑',xp:100,t:{pt:'Identidades: M365, Entra ID e AD',en:'Identity: M365, Entra ID and AD'},d:{pt:'Gestão completa do Microsoft 365: licenças, grupos, caixas compartilhadas, MFA e AD multidomínio com GPO.',en:'End-to-end Microsoft 365 management: licensing, groups, shared mailboxes, MFA and multi-domain AD with GPO.'},tg:['Entra ID','Exchange Online','Microsoft Graph'],a:['lock',{u:'joao.silva',a:{pt:'Sem acesso',en:'No access'},b:{pt:'MFA redefinido ✔',en:'MFA reset ✔'}}],lg:{pt:['Identidade efetiva validada antes de alterar','Método MFA removido via Microsoft Graph','Usuário reconectado ✔'],en:['Effective identity checked before changing','MFA method removed via Microsoft Graph','User signed back in ✔']}},
+ {id:'rem',em:'🩺',xp:100,t:{pt:'Remediações no Intune',en:'Intune Remediations'},d:{pt:'Scripts de detecção e correção para Java, Adobe Reader, notificação de reinício e scanners — atualizam só onde existe, sem quebrar nada.',en:'Detection and remediation scripts for Java, Adobe Reader, restart notifications and scanners — update only where installed, breaking nothing.'},tg:['Intune','PowerShell','winget'],a:['pipe',{pt:['Detectar','Avaliar','Remediar','Contraprova'],en:['Detect','Assess','Remediate','Counter-proof']}],lg:{pt:['Detecção: versão antiga encontrada','Remediação aplicada no grupo piloto','Contraprova: detecção agora limpa ✔'],en:['Detection: old version found','Remediation applied to pilot group','Counter-proof: detection now clean ✔']}},
+ {id:'rings',em:'💍',xp:110,t:{pt:'Anéis de atualização (WSUS + Intune)',en:'Update rings (WSUS + Intune)'},d:{pt:'Ciclo mensal de patches com laboratório, piloto, homologação e produção — e relatório para a gestão.',en:'Monthly patch cycle with lab, pilot, validation and production — plus a report for management.'},tg:['WSUS','Intune','Patch Tuesday'],a:['rings',{pt:['Laboratório','Piloto','Homologação','Produção'],en:['Lab','Pilot','Validation','Production']}],lg:{pt:['Patch Tuesday chegou','Anel a anel, sem regressões','Parque atualizado e relatório enviado ✔'],en:['Patch Tuesday is here','Ring by ring, no regressions','Fleet updated and report sent ✔']}},
+ {id:'smtp',em:'📮',xp:90,t:{pt:'Fila SMTP travada',en:'Stuck SMTP queue'},d:{pt:'Automação para detectar e drenar o acúmulo de fila no relay SMTP, com causa provada antes de corrigir.',en:'Automation to detect and drain queue buildup on the SMTP relay, with the cause proven before fixing.'},tg:['SMTP','PowerShell',{pt:'Automação',en:'Automation'}],a:['queue',{f:1200,l:{pt:'mensagens presas na fila',en:'messages stuck in queue'}}],lg:{pt:['Alerta: fila acima do limite','Causa comprovada, correção aplicada','Fila drenada ✔'],en:['Alert: queue above threshold','Cause proven, fix applied','Queue drained ✔']}},
+ {id:'tun',em:'🔌',xp:90,t:{pt:'Acesso remoto automatizado a PDVs',en:'Automated remote access to POS'},d:{pt:'Script que abre túnel SSH + VNC até o PDV com porta dinâmica, para o técnico entrar com um clique.',en:'Script that opens an SSH + VNC tunnel to the POS with a dynamic port, so a technician gets in with one click.'},tg:['SSH','VNC',{pt:'Script',en:'Script'}],a:['tun',{a:{pt:'Técnico',en:'Technician'},ai:'🧑‍🔧',b:'PDV',bi:'🖥️',ok:'SSH ✔ VNC ✔'}],lg:{pt:['Porta livre encontrada dinamicamente','Túnel SSH aberto','Sessão VNC conectada ✔'],en:['Free port found dynamically','SSH tunnel open','VNC session connected ✔']}},
+ {id:'ban',em:'📢',xp:80,t:{pt:'Banner de avisos nas lojas',en:'Store notice banner'},d:{pt:'Aviso na tela dos PDVs Linux e Windows para indisponibilidades, campanhas e eventos — sem ferramenta paga.',en:'On-screen notice for Linux and Windows POS terminals for outages, campaigns and events — no paid tool.'},tg:['Linux','Windows 11','Ansible'],a:['ban',{m:{pt:'⚠ Manutenção programada hoje às 22h. Obrigado!',en:'⚠ Scheduled maintenance today at 10 pm. Thank you!'}}],lg:{pt:['Mensagem aprovada','Distribuída para as lojas','Aviso exibido nos PDVs ✔'],en:['Message approved','Pushed to stores','Notice shown on POS ✔']}},
+ {id:'gold',em:'🧙',xp:110,t:{pt:'Imagem golden + assistente do técnico',en:'Golden image + technician wizard'},d:{pt:'Imagem golden Ubuntu dos PDVs com hardening e um assistente que reúne os scripts de configuração para o técnico de campo.',en:'Ubuntu golden image for POS with hardening, plus a wizard that bundles the setup scripts for field technicians.'},tg:['Ubuntu',{pt:'Hardening CIS',en:'CIS hardening'},'Defender'],a:['steps',{pt:['Imagem golden','Hardening CIS','Onboarding Defender','Teste em laboratório','Liberar para as lojas'],en:['Golden image','CIS hardening','Defender onboarding','Lab test','Release to stores']}],lg:{pt:['Nova versão da imagem capturada','Validada no laboratório','Liberada para montagem nas lojas ✔'],en:['New image version captured','Validated in the lab','Released for store rollout ✔']}},
+ {id:'def',em:'🛡️',xp:90,t:{pt:'Alertas do Defender com a Segurança',en:'Defender alerts with Security'},d:{pt:'Investigação de alertas do Microsoft Defender junto com a Segurança da Informação: causa raiz e remediação.',en:'Investigating Microsoft Defender alerts with Information Security: root cause and remediation.'},tg:['Defender for Endpoint','MDR'],a:['pipe',{pt:['Alerta','Causa raiz','Remediação','Contraprova'],en:['Alert','Root cause','Remediation','Counter-proof']}],lg:{pt:['Alerta: sensor parado em servidor','Causa raiz identificada','Sensor reportando, alerta fechado ✔'],en:['Alert: sensor stopped on a server','Root cause identified','Sensor reporting, alert closed ✔']}}]}];
+const NOC=[{m:'smtp',t:{pt:'Fila SMTP acima do limite',en:'SMTP queue above threshold'}},{m:'mfa',t:{pt:'Usuário bloqueado no MFA',en:'User locked out by MFA'}},{m:'cve',t:{pt:'PDVs com vulnerabilidade crítica',en:'POS with critical vulnerability'}}];
+const ALL=PH.flatMap(p=>p.ms.map(m=>({...m,ph:p})));
+const TOTAL=ALL.reduce((s,m)=>s+m.xp,0);
+const LV=[{f:0,pt:'Estagiário de NOC',en:'NOC Intern'},{f:.15,pt:'Analista N1',en:'Tier 1 Analyst'},{f:.35,pt:'Analista N2',en:'Tier 2 Analyst'},{f:.6,pt:'Especialista',en:'Specialist'},{f:.85,pt:'Lenda da Infra',en:'Infra Legend'}];
+const EXTRA=[{id:'noc',em:'🚨',n:{pt:'Plantão Zerado',en:'Clean Shift'},d:{pt:'Resolva os 3 alertas do NOC',en:'Clear the 3 NOC alerts'}},{id:'all',em:'🏆',n:{pt:'Carreira Completa',en:'Full Career'},d:{pt:'Conclua todas as missões',en:'Complete every mission'}}];
+S.phase=S.phase&&PH.some(p=>p.id===S.phase)?S.phase:'dpsp';
+let cur=null,busy=false;
+const lvl=()=>{let i=0;LV.forEach((l,k)=>{if(S.xp/TOTAL>=l.f-1e-9)i=k});return i};
+const isDone=id=>S.done.includes(id);
+const phDone=p=>p.ms.every(m=>isDone(m.id));
+
+function renderHUD(){const i=lvl();$('lvN').textContent=i+1;$('lvT').textContent=LV[i][L];$('xpF').style.width=Math.round(S.xp/TOTAL*100)+'%';$('xpT').textContent=`${S.xp} / ${TOTAL} XP`;$('msT').textContent=`${S.done.length}/${ALL.length} ${T('missions')}`}
+function renderNOC(){$('noc').innerHTML=`<b>${T('noc')}</b>`+NOC.map(a=>`<button class="alert${isDone(a.m)?' done':''}" data-m="${a.m}"><i></i>${tx(a.t)}${isDone(a.m)?' ✔':''}</button>`).join('');
+ $('noc').querySelectorAll('.alert').forEach(b=>b.onclick=()=>{if(b.classList.contains('done')||busy)return;S.phase='dpsp';renderMap();select(b.dataset.m);document.getElementById('stage').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});setTimeout(runMission,RM?0:500)})}
+function renderMap(){const ph=PH.find(p=>p.id===S.phase);
+ $('map').innerHTML=PH.map((p,k)=>`${k?'<span class="link"></span>':''}<div class="ph-node"><button class="ph-btn${p.id===S.phase?' on':''}${phDone(p)?' full':''}" style="--c:${p.c}" data-p="${p.id}" role="tab" aria-selected="${p.id===S.phase}"><small>${(L==='pt'?'FASE ':'STAGE ')+(k+1)} · ${p.y}</small><b>${p.co}</b><span class="stars">${p.ms.map(m=>isDone(m.id)?'★':'☆').join('')}</span></button></div>`).join('');
+ $('map').querySelectorAll('.ph-btn').forEach(b=>b.onclick=()=>{if(busy)return;S.phase=b.dataset.p;save();cur=null;renderMap()});
+ $('carreira').style.setProperty('--c',ph.c);
+ $('phH').innerHTML=`<h3>${ph.co} · ${tx(ph.r)}</h3><span>${ph.y}${ph.cl?' · '+tx(ph.cl):''}</span>`;
+ $('tiles').innerHTML=ph.ms.map(m=>`<button class="tile${isDone(m.id)?' done':''}${cur&&cur.id===m.id?' sel':''}" data-m="${m.id}"><span class="em">${m.em}</span><span><b>${tx(m.t)}</b><small>${isDone(m.id)?'✔ '+T('done'):'+'+m.xp+' XP'}</small></span></button>`).join('');
+ $('tiles').querySelectorAll('.tile').forEach(b=>b.onclick=()=>{if(busy)return;select(b.dataset.m);if(innerWidth<1050)$('stage').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})});
+ const sel=$('map').querySelector('.ph-btn.on');if(sel&&sel.parentElement)$('map').scrollTo({left:sel.parentElement.offsetLeft-20,behavior:RM?'auto':'smooth'});
+ if(!cur)idle();}
+function idle(){$('sT').textContent=T('pick');$('sD').textContent=T('pickd');$('sTags').innerHTML='';$('area').innerHTML='<div style="font-size:3rem;opacity:.5">🎮</div>';$('log').innerHTML='<span class="v">$ ./carreira --fase='+S.phase+'</span>';$('run').disabled=true;$('sXP').textContent=''}
+function select(id){cur=ALL.find(m=>m.id===id);if(!cur)return;S.phase=cur.ph.id;renderMap();
+ $('sT').textContent=cur.em+' '+tx(cur.t);$('sD').textContent=tx(cur.d);$('sTags').innerHTML=cur.tg.map(t=>`<span>${tx(t)}</span>`).join('');
+ $('area').innerHTML='<div style="font-size:3.2rem">'+cur.em+'</div>';$('log').innerHTML=`<span class="v">$ run mission/${cur.id}</span>`;
+ $('run').disabled=false;$('run').querySelector('span').textContent=isDone(cur.id)?T('again'):T('run');$('sXP').textContent=isDone(cur.id)?'✔ '+T('done'):'+'+cur.xp+' XP'}
+function log(t,c){const d=document.createElement('div');if(c)d.className=c;d.textContent=t;$('log').appendChild(d);$('log').scrollTop=1e6}
+async function runMission(){if(!cur||busy)return;busy=true;$('run').disabled=true;const m=cur;const area=$('area');$('log').innerHTML='';log('$ run mission/'+m.id,'v');
+ const lines=m.lg[L];AV.say(L==='pt'?'Bora! Deixa comigo… 🛠️':'Here we go! Leave it to me… 🛠️','think',true);const anim=A[m.a[0]](area,m.a[1]);
+ for(let i=0;i<lines.length-1;i++){log('› '+lines[i]);await sleep(650)}
+ await anim;log('✔ '+lines[lines.length-1],'g');
+ const first=!isDone(m.id);
+ if(first){const before=lvl();S.done.push(m.id);S.xp+=m.xp;log(`+${m.xp} XP`,'y');renderHUD();
+  if(lvl()>before)toast('⬆ '+T('levelup')+' '+LV[lvl()][L]);
+  if(phDone(m.ph))setTimeout(()=>toast('🏅 '+T('unlocked')+' '+tx(m.ph.badge.n)),900);
+  if(NOC.every(a=>isDone(a.m))&&NOC.some(a=>a.m===m.id))setTimeout(()=>toast('🚨 '+T('unlocked')+' '+tx(EXTRA[0].n)),1800);
+  if(S.done.length===ALL.length)setTimeout(()=>{toast('🏆 '+T('allclear'));AV.say(T('allclear'),'grin',true)},2700);
+  save();renderAch();renderNOC()}
+ AV.say(m.st?tx(m.st):(first?(L==='pt'?`Missão cumprida! +${m.xp} XP. Essa eu fazia de verdade 😉`:`Mission complete! +${m.xp} XP. I really did this one 😉`):(L==='pt'?'De novo? Gostou dessa, hein! 😄':'Again? You liked this one! 😄')),first?'grin':'wink',true);
+ busy=false;renderMap();$('run').disabled=false;$('run').querySelector('span').textContent=T('again');$('sXP').textContent='✔ '+T('done')}
+$('run').onclick=runMission;
+
+/* animações */
+const A={
+async grid(a,p){a.innerHTML=`<div style="width:100%;display:grid;justify-items:center"><div class="a-grid">${'<i></i>'.repeat(p.n)}</div><div class="a-cnt"></div></div>`;const cs=[...a.querySelectorAll('.a-grid i')];cs.forEach(c=>{if(Math.random()<.45)c.className='y'});const cnt=a.querySelector('.a-cnt');const loc=L==='pt'?'pt-BR':'en-US';
+ for(let i=0;i<cs.length;i++){cs[i].className='g';cnt.textContent=`${Math.round((i+1)/cs.length*p.tot).toLocaleString(loc)} / ${p.tot.toLocaleString(loc)} ${tx(p.l)}`;await sleep(Math.max(18,1500/cs.length))}},
+async list(a,p){a.innerHTML=`<div class="a-list">${p.i.map(x=>`<div><span>${tx(x)}</span><em>${tx(p.s)}</em></div>`).join('')}</div>`;await sleep(400);for(const d of a.querySelectorAll('.a-list div')){d.classList.add('fx');d.querySelector('em').textContent=tx(p.o);await sleep(420)}},
+async rack(a){a.innerHTML=`<div class="a-rack">${('<div>'+'<i></i>'.repeat(9)+'</div>').repeat(3)}</div>`;const r=[...a.querySelectorAll('.a-rack i')];for(let i=0;i<r.length;i++){r[(i%3)*9+Math.floor(i/3)].classList.add('on');await sleep(70)}},
+async steps(a,p){const s=p[L];a.innerHTML=`<div class="a-steps">${s.map(x=>`<div>${x}</div>`).join('')}</div>`;await sleep(300);for(const d of a.querySelectorAll('.a-steps div')){d.classList.add('on');await sleep(480)}},
+async pipe(a,p){const s=p[L];a.innerHTML=`<div class="a-steps">${s.map((x,i)=>`<div>${x}</div>${i<s.length-1?'<span style="align-self:center;color:var(--muted)">→</span>':''}`).join('')}</div>`;await sleep(300);for(const d of a.querySelectorAll('.a-steps div')){d.classList.add('on');await sleep(560)}},
+async queue(a,p){const loc=L==='pt'?'pt-BR':'en-US';a.innerHTML=`<div class="a-q"><div class="a-cnt" style="margin:0 0 8px;text-align:left"></div><div class="bar"><i style="width:100%"></i></div></div>`;const c=a.querySelector('.a-cnt'),b=a.querySelector('.bar i');
+ for(let k=30;k>=0;k--){const v=Math.round(p.f*k/30);c.textContent=`${v.toLocaleString(loc)} ${tx(p.l)}`;b.style.width=(k/30*100)+'%';if(k===0)b.style.background='var(--green)';await sleep(55)}c.textContent='0 '+tx(p.l)+' ✔'},
+async tun(a,p){const port=40000+Math.floor(Math.random()*20000);a.innerHTML=`<div style="width:100%;display:grid;justify-items:center;gap:12px"><div class="a-tun"><div class="box"><span>${p.ai}</span>${tx(p.a)}</div><div class="wire"></div><div class="box"><span>${p.bi}</span>${tx(p.b)}</div></div><div class="a-cnt mono">${L==='pt'?'porta':'port'} ${port}</div></div>`;await sleep(700);a.querySelector('.wire').classList.add('on');await sleep(900);a.querySelector('.a-cnt').textContent=`${L==='pt'?'porta':'port'} ${port} · ${p.ok}`},
+async ban(a,p){a.innerHTML=`<div class="a-scr"><div class="app"></div><div class="msg">${tx(p.m)}</div></div>`;await sleep(500);a.querySelector('.msg').style.top='22px';await sleep(900)},
+async rings(a,p){const s=p[L];const sz=[220,168,116,64];a.innerHTML=`<div class="a-rings">${s.map((x,i)=>`<i style="width:${sz[i]}px;height:${sz[i]}px;left:${(220-sz[i])/2}px;top:${(220-sz[i])/2}px"></i><b style="top:${(220-sz[i])/2-8}px">${x}</b>`).join('')}</div>`;const r=[...a.querySelectorAll('.a-rings i')].reverse();await sleep(300);for(const x of r){x.classList.add('on');await sleep(600)}},
+async lock(a,p){a.innerHTML=`<div class="a-lock"><svg viewBox="0 0 124 130"><path class="sh" d="M36 58V40a26 26 0 0 1 52 0v18" fill="none" stroke="#64748b" stroke-width="12" stroke-linecap="round"/><rect x="18" y="56" width="88" height="68" rx="14" fill="var(--c)"/><circle cx="62" cy="86" r="9" fill="#fff"/><rect x="58" y="88" width="8" height="18" rx="3" fill="#fff"/></svg><div class="u mono">${p.u} · <em>${tx(p.a)}</em></div></div>`;await sleep(1200);a.querySelector('.a-lock').classList.add('open');a.querySelector('em').textContent=tx(p.b);await sleep(500)}};
+
+function renderAch(){const items=PH.map(p=>({em:p.badge.em,n:tx(p.badge.n),d:p.co+' · '+p.y,got:phDone(p)})).concat([{em:EXTRA[0].em,n:tx(EXTRA[0].n),d:tx(EXTRA[0].d),got:NOC.every(a=>isDone(a.m))},{em:EXTRA[1].em,n:tx(EXTRA[1].n),d:tx(EXTRA[1].d),got:S.done.length===ALL.length}]);
+ $('ach').innerHTML=items.map(i=>`<div class="medal${i.got?' got':''}"><span class="em">${i.em}</span><span><b>${i.n}</b><small>${i.d}</small></span></div>`).join('')}
+let tt;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),3200)}
+$('rst').onclick=()=>{if(busy)return;S.xp=0;S.done=[];cur=null;save();renderAll();toast(T('resetq'));AV.say(L==='pt'?'Recomeçando do help desk… de novo! 😆':'Back to help desk… again! 😆','wow',true)};
+
+/* idioma e textos */
+function applyI18n(){document.documentElement.lang=L==='pt'?'pt-BR':'en';document.querySelectorAll('[data-i]').forEach(e=>{const v=I[L][e.dataset.i];if(v)e.textContent=v});$('yLang').textContent=T('yLang');$('yMet').textContent=T('yMet');$('lPT').classList.toggle('on',L==='pt');$('lEN').classList.toggle('on',L==='en')}
+function renderAll(){applyI18n();renderPanels();renderProjects();renderHobbies();AV.label();renderHUD();renderNOC();renderMap();renderAch();if(cur)select(cur.id)}
+$('lPT').onclick=()=>{L='pt';save();renderAll();AV.say('Voltando pro português! 🇧🇷','smile',true)};$('lEN').onclick=()=>{L='en';save();renderAll();AV.say("Switching to English! My English is basic, but this site isn't 😄",'wink',true)};
+$('copy').onclick=async()=>{AV.say(CMAIL[L],'grin',true);try{await navigator.clipboard.writeText('lanzzinhos@gmail.com');toast(T('copied'))}catch(e){toast(T('copyfail'))}};
+
+
+/* ---------- hobbies ---------- */
+const HOB=[
+{em:'📚',c:'#7c3aed',t:{pt:'HQs e mangás',en:'Comics & manga'},d:{pt:'HQ, mangá e webtoon desde sempre.',en:'Comics, manga and webtoons, always.'},st:{pt:'Sou leitor de HQ e mangá desde sempre. Foi lendo no tablet que nasceu o ComicXD: eu queria a leitura guiada que ninguém mais fazia de graça 📚',en:'I have always read comics and manga. ComicXD was born on my tablet: I wanted the guided reading nobody offered for free anymore 📚'}},
+{em:'🌌',c:'#2563eb',t:{pt:'Universo e cosmos',en:'Universe & cosmos'},d:{pt:'Astronomia, exoplanetas, cosmologia — amo tudo.',en:'Astronomy, exoplanets, cosmology — I love it all.'},st:{pt:'Amo tudo sobre o universo. Olhar pro cosmos me lembra que sempre tem mais coisa pra entender — igual troubleshooting 🌌',en:'I love everything about the universe. Looking at the cosmos reminds me there is always more to understand — just like troubleshooting 🌌'}},
+{em:'⚔️',c:'#dc2626',t:{pt:'Souls-likes',en:'Souls-likes'},d:{pt:'Meu gênero favorito: difícil, justo e recompensador.',en:'My favorite genre: hard, fair and rewarding.'},st:{pt:'Souls-like é igual incidente difícil: você morre, aprende o padrão, ajusta e vence. Desistir não é opção 😄',en:'A souls-like is like a hard incident: you die, learn the pattern, adjust and win. Giving up is not an option 😄'}},
+{em:'🏎️',c:'#ea580c',t:{pt:'Jogos de corrida',en:'Racing games'},d:{pt:'Para desligar a cabeça depois do plantão.',en:'To switch off after a long shift.'},st:{pt:'Depois de um dia cheio, nada como uns jogos de corrida pra desligar a cabeça 🏁',en:'After a busy day, nothing beats some racing games to switch off 🏁'}},
+{em:'🖥️',c:'#0d9488',t:{pt:'Jogos de PC',en:'PC gaming'},d:{pt:'Montar, otimizar e jogar no PC.',en:'Building, tuning and playing on PC.'},st:{pt:'Sou gamer de PC: gosto de otimizar a máquina até o último FPS. Dessa mania saiu o PulseHop 🎮',en:'I am a PC gamer: I like tuning the machine down to the last FPS. That habit gave birth to PulseHop 🎮'}}];
+function renderHobbies(){$('hobs').innerHTML=HOB.map((h,k)=>`<button class="hob" style="--hc:${h.c}" data-k="${k}"><span class="em">${h.em}</span><b>${tx(h.t)}</b><span>${tx(h.d)}</span></button>`).join('');
+ $('hobs').querySelectorAll('.hob').forEach(b=>b.onclick=()=>AV.say(tx(HOB[b.dataset.k].st),'grin',true))}
+
+/* ---------- avatar ---------- */
+const MAIN=document.querySelector('main');const AV=(()=>{const el=$('av'),bub=$('bub'),bt=$('bubT'),bd=$('buddy');let muted=false,timer,typ,big=false,seen=new Set();
+ $('buddyHead').innerHTML=el.querySelector('.head').innerHTML;
+ try{muted=localStorage.getItem(KEY+'-mute')==='1'}catch(e){}
+ const faces=()=>big?[el,bd]:[el];
+ function label(){$('mute').innerHTML=(muted?'🔇 ':'🔊 ')+`<span>${T(muted?'av_off':'av_on')}</span>`}
+ function face(ex){faces().forEach(f=>f.dataset.ex=ex||'smile')}
+ function hide(){bub.classList.remove('show');faces().forEach(f=>f.classList.remove('talk'));clearInterval(typ);bd.classList.remove('up');MAIN.style.transform='';document.body.classList.remove('talking');setTimeout(()=>{big=false;bub.classList.remove('big');el.dataset.ex='smile';bd.dataset.ex='grin'},350)}
+ function say(t,ex,force,useBig){if(muted&&!force){face(ex);clearTimeout(timer);timer=setTimeout(()=>face('smile'),2500);return}
+  clearTimeout(timer);clearInterval(typ);
+  if(useBig){big=true;bd.classList.add('up');bub.classList.add('big');bt.textContent=t;const h=bub.offsetHeight,bo=parseFloat(getComputedStyle(bub).bottom)||198;bt.textContent='';const S=Math.round(bo+h+20);document.documentElement.style.setProperty('--st',S+'px');document.body.classList.add('talking');MAIN.style.transform=`translateY(-${S}px)`}else if(big){bd.classList.remove('up');bub.classList.remove('big');big=false;MAIN.style.transform='';document.body.classList.remove('talking')}
+  face(ex);bub.classList.remove('show');void bub.offsetWidth;bub.classList.add('show');
+  const tk=faces();tk.forEach(f=>f.classList.add('talk'));
+  if(RM){bt.textContent=t;tk.forEach(f=>f.classList.remove('talk'))}else{let i=0;bt.textContent='';typ=setInterval(()=>{i+=2;bt.textContent=t.slice(0,i);if(i>=t.length){clearInterval(typ);tk.forEach(f=>f.classList.remove('talk'))}},22)}
+  timer=setTimeout(hide,Math.max(5200,t.length*58))}
+ function once(key,t,ex){if(big||seen.has(key))return;seen.add(key);say(t,ex)}
+ $('bubX').onclick=hide;
+ $('mute').onclick=()=>{muted=!muted;try{localStorage.setItem(KEY+'-mute',muted?'1':'0')}catch(e){}label();if(muted)hide();else say(L==='pt'?'Voltei! Vou te contando as histórias por aqui 😄':"I'm back! I'll keep telling you the stories here 😄",'grin')};
+ const FUN={pt:['E aí! Eu sou o William — KaLeK nos jogos, apelido que uso há mais de 15 anos 🎮','Já li dezenas de HQs inteiras só para testar o ComicXD. Trabalho duro, né? 📚','Regra de ouro: nada vai para produção sem rollback pronto!','Clica nas coisas do site que eu te conto a história por trás 😉','Comecei no help desk em 2006, com Palm OS. Hoje é Intune, Graph e Ansible!'],
+  en:["Hey! I'm William — KaLeK in games, a nickname I've used for over 15 years 🎮",'I read dozens of full comics just to test ComicXD. Tough job, right? 📚','Golden rule: nothing goes to production without a rollback ready!','Click things around the site and I will tell you the story behind them 😉','I started in help desk in 2006, with Palm OS. Today it is Intune, Graph and Ansible!']};
+ let fi=0;const fun=()=>{const f=FUN[L];say(f[fi++%f.length],['grin','wink','think','grin','smile'][fi%5],true,true)};
+ el.onclick=fun;bd.onclick=fun;
+ document.addEventListener('pointermove',e=>{[el,bd].forEach(t=>{const r=t.getBoundingClientRect();if(!r.width)return;const cx=r.left+r.width/2,cy=r.top+r.height*(t===bd?.3:.45);const dx=e.clientX-cx,dy=e.clientY-cy;const d=Math.hypot(dx,dy)||1;const k=Math.min(1.4,d/120);t.querySelectorAll('.pp').forEach(p=>p.setAttribute('transform',`translate(${(dx/d*k).toFixed(2)} ${(dy/d*k).toFixed(2)})`))})},{passive:true});
+ return{say,once,face,label}})();
+const SEC={pt:{inicio:['Opa! Eu sou o William, mas pode me chamar de KaLeK. Bem-vindo ao meu NOC pessoal 👋','grin'],sobre:['20 anos de TI… comecei no help desk em 2006. Muita coisa mudou, a vontade de aprender não.','smile'],skills:['Esses painéis são o que eu opero de verdade no dia a dia. Tudo verde por aqui 🟢','wink'],carreira:['Aqui é a parte divertida: minha carreira virou jogo! Escolhe uma missão e aperta ▶','grin'],projetos:['Ah, meus projetos… muitas noites e fins de semana trabalhando e testando aqui 😅 Clica num card que eu te conto.','tired'],hobbies:['Fora do trabalho? HQ, mangá, o cosmos e um bom souls-like 😄','grin'],formacao:['Tecnólogo em Redes — o resto aprendi na prática, quebrando (no laboratório!) e consertando.','think'],contato:['Chegou até aqui? Então vamos conversar! ✉️','grin']},
+ en:{inicio:["Hi! I'm William, but you can call me KaLeK. Welcome to my personal NOC 👋",'grin'],sobre:['20 years in IT… I started in help desk in 2006. A lot has changed, my will to learn has not.','smile'],skills:['These panels are what I really run day to day. All green here 🟢','wink'],carreira:['This is the fun part: my career became a game! Pick a mission and press ▶','grin'],projetos:['Ah, my projects… many nights and weekends working and testing 😅 Click a card and I will tell you.','tired'],hobbies:['Outside work? Comics, manga, the cosmos and a good souls-like 😄','grin'],formacao:['Networking degree — the rest I learned hands-on, breaking (in the lab!) and fixing.','think'],contato:["Made it this far? Then let's talk! ✉️",'grin']}};
+const sio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const m=SEC[L][e.target.id];if(m)AV.once(e.target.id,m[0],m[1])}})},{rootMargin:'-40% 0px -55% 0px'});
+setTimeout(()=>document.querySelectorAll('main section[id]').forEach(x=>sio.observe(x)),900);
+$('projs').addEventListener('click',e=>{const a=e.target.closest('.proj');if(!a)return;const p=PROJ[a.dataset.k];if(e.target.closest('a[href*="github"]')&&!p.st)return;AV.say(tx(p.st),p.n==='ComicXD'?'tired':'grin',true)});
+const CMAIL={pt:'Que legal, você vai entrar em contato comigo! 😃 Respondo rapidinho.',en:'Awesome, you are going to get in touch with me! 😃 I reply fast.'};
+document.querySelectorAll('a[href^="mailto:"]').forEach(a=>a.addEventListener('click',()=>AV.say(CMAIL[L],'grin',true)));
+document.querySelectorAll('a[href*="linkedin"]').forEach(a=>a.addEventListener('click',()=>AV.say(L==='pt'?'No LinkedIn está minha trajetória completa. Me adiciona lá! 🤝':'My full journey is on LinkedIn. Add me there! 🤝','wink',true)));
+document.querySelectorAll('a[href="https://github.com/IntuneOverseer"]').forEach(a=>a.addEventListener('click',()=>AV.say(L==='pt'?'No GitHub está tudo aberto: código, versões e notas em PT e EN 🐙':'Everything is open on GitHub: code, releases and notes in PT and EN 🐙','grin',true)));
+
+/* menu ativo */
+const links=[...document.querySelectorAll('#nav a')];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.dataset.sec===e.target.id))})},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('main section[id]').forEach(s=>io.observe(s));
+renderAll();
+})();
+</script>
+</body>
+</html>
