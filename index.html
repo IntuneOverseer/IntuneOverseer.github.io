@@ -504,6 +504,30 @@ section{padding:64px clamp(18px,4vw,56px);max-width:1180px}
   <p class="grp-n" id="cG2n"></p>
   <div class="cert-grid mini" id="cMini"></div>
 </section>
+<style id="cert-cores">
+/* v0.6.1 cores por origem: Udemy roxo, Dell azul */
+#certificados .cert::before{background:linear-gradient(90deg,#6d28d9,#a855f7)}
+#certificados .cert:hover,#certificados .cert:focus-visible{border-color:#7c3aed;box-shadow:0 10px 26px rgba(109,40,217,.16)}
+#certificados .cert:focus-visible{outline-color:#7c3aed}
+#certificados .cert .seal{background:#f3e8ff;color:#6d28d9}
+#certificados .cert .ck{color:#6d28d9}
+#certificados .cert .tags span{background:#f3e8ff;color:#5b21b6}
+#certificados .cert .cgo{color:#6d28d9}
+#certificados .cmini{border-left:4px solid #0076ce}
+#certificados a.cmini:hover{border-color:#0076ce;box-shadow:0 6px 18px rgba(0,118,206,.14)}
+#certificados .cmini:focus-visible{outline-color:#0076ce}
+#certificados .cmini .ck{color:#005fa3}
+#certificados .cmini .cl{color:#005fa3}
+#certificados .cmini.nolink{border-left-color:#cbd5e1}
+#certificados .cmini.nolink .cl{color:var(--muted)}
+/* v0.6.2 painel do certificado Udemy em roxo suave (cert-cores-painel) */
+.cdlg{box-shadow:0 24px 60px rgba(15,23,42,.25),inset 0 5px 0 #7c3aed}
+.cdlg .seal{background:#f3e8ff;color:#6d28d9}
+.cdlg .kick{color:#6d28d9}
+.cdlg h4{color:#6d28d9}
+.cdlg a.btn.pri{background:#6d28d9;border-color:#6d28d9;box-shadow:0 6px 16px rgba(109,40,217,.25)}
+.cdlg a.btn.pri:hover{background:#5b21b6;border-color:#5b21b6}
+</style>
 <section id="projetos">
   <p class="kick">// git log --author=KaLeK</p>
   <h2 data-i="proj_t">Projetos próprios</h2>
@@ -572,7 +596,7 @@ footer{margin-left:var(--side);padding:24px clamp(18px,4vw,56px);border-top:1px 
   </div>
 </section>
 </main>
-<footer><span>© 2026 William Santos (KaLeK) · <span data-i="foot">Desenvolvido por KaLeK</span></span><span class="mono">v0.6.0 · <span class="p" style="color:var(--green)">$</span> exit 0</span></footer>
+<footer><span>© 2026 William Santos (KaLeK) · <span data-i="foot">Desenvolvido por KaLeK</span></span><span class="mono">v0.6.2 · <span class="p" style="color:var(--green)">$</span> exit 0</span></footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
