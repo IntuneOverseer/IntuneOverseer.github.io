@@ -609,7 +609,7 @@ footer{margin-left:var(--side);padding:24px clamp(18px,4vw,56px);border-top:1px 
   </div>
 </section>
 </main>
-<footer><span>© 2026 William Santos (KaLeK) · <span data-i="foot">Desenvolvido por KaLeK</span></span><span class="mono">v0.6.5 · <span class="p" style="color:var(--green)">$</span> exit 0</span></footer>
+<footer><span>© 2026 William Santos (KaLeK) · <span data-i="foot">Desenvolvido por KaLeK</span></span><span class="mono">v0.6.6 · <span class="p" style="color:var(--green)">$</span> exit 0</span></footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -838,7 +838,7 @@ en:['After a busy day, nothing beats a racing game to switch off.','Here the onl
 pt:['Sou gamer de PC: gosto de otimizar a máquina até o último FPS.','Dessa mania de tirar latência saiu o PulseHop.','Travou? Antes de culpar o hardware, eu quero a prova.','Metade da diversão é jogar. A outra metade é configurar.','Driver novo, teste novo. E rollback pronto, claro.','Temperatura, clock e FPS: meu dashboard de fim de semana.','Gerenciar milhares de máquinas no trabalho e ainda mexer na minha em casa. Isso é amor.','O PC nunca está pronto. Sempre tem um ajuste.'],
 en:['I am a PC gamer: I like tuning the machine down to the last FPS.','That habit of cutting latency gave birth to PulseHop.','Crashed? Before blaming the hardware, I want proof.','Half the fun is playing. The other half is configuring.','New driver, new test. And a rollback ready, of course.','Temperature, clock and FPS: my weekend dashboard.','Managing thousands of machines at work and still tweaking mine at home. That is love.','A PC is never finished. There is always one more tweak.']}}];
 const PLAT=[
-{n:'Steam',c:'#1b2838',u:'K_a_l_e_K',url:'https://steamcommunity.com/profiles/76561198006719728/',st:{
+{n:'Steam',ic:'pc',c:'#1b2838',u:'K_a_l_e_K',url:'https://steamcommunity.com/profiles/76561198006719728/',st:{
 pt:['Esse é o meu perfil na Steam. Me adiciona e bora jogar!','Minha biblioteca da Steam é onde os souls-likes moram.','Promoção na Steam: o teste de autocontrole de todo gamer.','K_a_l_e_K na Steam. Pode mandar convite.'],
 en:['This is my Steam profile. Add me and let us play!','My Steam library is where the souls-likes live.','A Steam sale: every gamer\'s self-control test.','K_a_l_e_K on Steam. Send me an invite.']}},
 {n:'Xbox',c:'#107c10',u:'KaleK5555',url:'https://play.xbox.com/user/KaleK5555',st:{
@@ -856,7 +856,7 @@ const BAG=(()=>{let s={},last={};try{s=JSON.parse(localStorage.getItem(KEY+'-hob
   const x=q.pop();last[id]=x;s[id]=q;try{localStorage.setItem(KEY+'-hobbag',JSON.stringify(s))}catch(e){}return x}})();
 const hsay=(id,h)=>AV.say(h.st[L][BAG(id,h.st[L].length)],['grin','wink','smile','think'][Math.random()*4|0],true);
 function renderHobbies(){$('hobs').innerHTML=HOB.map((h,k)=>`<button class="hob" style="--hc:${h.c}" data-k="${k}">${hsvg(h.ic,'ic')}<b>${tx(h.t)}</b><span>${tx(h.d)}</span></button>`).join('');
- $('plats').innerHTML=PLAT.map((p,k)=>`<a class="plat" style="--hc:${p.c}" href="${p.url}" target="_blank" rel="noopener" data-k="${k}"><span class="ph2">${hsvg('pad','')}${p.n}</span><span class="pb"><b>${p.u}</b><span>${L==='pt'?'Ver perfil':'View profile'} ↗</span></span></a>`).join('');
+ $('plats').innerHTML=PLAT.map((p,k)=>`<a class="plat" style="--hc:${p.c}" href="${p.url}" target="_blank" rel="noopener" data-k="${k}"><span class="ph2">${hsvg(p.ic||'pad','')}${p.n}</span><span class="pb"><b>${p.u}</b><span>${L==='pt'?'Ver perfil':'View profile'} ↗</span></span></a>`).join('');
  $('hobs').querySelectorAll('.hob').forEach(b=>b.onclick=()=>hsay('h'+b.dataset.k,HOB[b.dataset.k]));
  $('plats').querySelectorAll('.plat').forEach(a=>a.onclick=()=>hsay('p'+a.dataset.k,PLAT[a.dataset.k]))}
 
