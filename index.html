@@ -541,7 +541,18 @@ section{padding:64px clamp(18px,4vw,56px);max-width:1180px}
 .hobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .hob{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh);text-align:left;font:inherit;color:inherit;transition:transform .2s,border-color .2s}
 .hob:hover{transform:translateY(-3px);border-color:var(--hc)}
-.hob .em{font-size:2rem;display:block;margin-bottom:8px}.hob b{display:block;font-size:.98rem;margin-bottom:4px}.hob span{color:var(--muted);font-size:.86rem}
+.hob .ic{display:block;width:30px;height:30px;margin-bottom:10px;color:var(--hc)}
+.hob b{display:block;font-size:.98rem;margin-bottom:4px}.hob span{color:var(--muted);font-size:.86rem}
+.plat-t{margin:28px 0 12px;font-size:1.05rem}
+.plats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.plat{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;text-decoration:none;color:inherit;transition:transform .2s,border-color .2s}
+.plat:hover,.plat:focus-visible{transform:translateY(-3px);border-color:var(--hc)}
+.plat .ph2{display:flex;align-items:center;gap:8px;background:var(--hc);color:#fff;padding:10px 14px;font-weight:600;font-size:.9rem}
+.plat .ph2 svg{width:20px;height:20px;flex:none}
+.plat .pb{display:block;padding:12px 14px}
+.plat .pb b{display:block;font-size:1.15rem;overflow-wrap:anywhere}
+.plat .pb span{color:var(--blue);font-size:.86rem}
+@media (max-width:520px){.plats{grid-template-columns:1fr}}
 @media (max-width:1100px){.hobs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.hobs{grid-template-columns:1fr}}
 </style>
@@ -550,6 +561,8 @@ section{padding:64px clamp(18px,4vw,56px);max-width:1180px}
   <h2 data-i="hob_t">Fora do trabalho</h2>
   <p class="sub" data-i="hob_s">O que me recarrega — e de onde saíram vários dos meus projetos. Clique em um card.</p>
   <div class="hobs" id="hobs"></div>
+  <h3 class="plat-t" data-i="hob_p">Me encontre nos jogos</h3>
+  <div class="plats" id="plats"></div>
 </section>
 
 <style>
@@ -596,7 +609,7 @@ footer{margin-left:var(--side);padding:24px clamp(18px,4vw,56px);border-top:1px 
   </div>
 </section>
 </main>
-<footer><span>© 2026 William Santos (KaLeK) · <span data-i="foot">Desenvolvido por KaLeK</span></span><span class="mono">v0.6.4 · <span class="p" style="color:var(--green)">$</span> exit 0</span></footer>
+<footer><span>© 2026 William Santos (KaLeK) · <span data-i="foot">Desenvolvido por KaLeK</span></span><span class="mono">v0.6.5 · <span class="p" style="color:var(--green)">$</span> exit 0</span></footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -632,7 +645,7 @@ edu_t:'Formação, cursos e idiomas',edu_g:'Graduação',edu_deg:'Tecnólogo em 
 ct_t:'Vamos conversar?',ct_s:'Estou aberto a oportunidades em Microsoft 365, Intune, endpoint management e infraestrutura em São Paulo (presencial, híbrido ou remoto).',ct_mail:'E-mail',ct_send:'Enviar e-mail',ct_copy:'Copiar e-mail',copied:'E-mail copiado ✔',copyfail:'Não deu para copiar — selecione o endereço acima.',foot:'Desenvolvido por KaLeK',
 noc:'🚨 Alertas no NOC:',missions:'missões',pick:'Escolha uma missão à esquerda',pickd:'Cada fase é uma empresa da minha carreira. As missões mostram o que eu fazia lá.',
 done:'concluída',xpg:'XP',unlocked:'Conquista desbloqueada:',levelup:'Subiu de nível!',allclear:'Carreira 100% concluída. Que tal conversarmos? 😄',resetq:'Jogo reiniciado.',
-yLang:'[pt: nativo, en: básico]',yMet:'prova + contraprova',ok:'operacional',demo:'demo ao vivo',repo:'Repositório',site:'Abrir sistema',inter:'Mostro em entrevista',nav_hob:'Hobbies',hob_t:'Fora do trabalho',hob_s:'O que me recarrega — e de onde saíram vários dos meus projetos. Clique em um card.',av_on:'Avatar ligado',av_off:'Avatar mudo',av_mute:'silenciar'},
+yLang:'[pt: nativo, en: básico]',yMet:'prova + contraprova',ok:'operacional',demo:'demo ao vivo',repo:'Repositório',site:'Abrir sistema',inter:'Mostro em entrevista',nav_hob:'Hobbies',hob_p:'Me encontre nos jogos',hob_t:'Fora do trabalho',hob_s:'O que me recarrega — e de onde saíram vários dos meus projetos. Clique em um card.',av_on:'Avatar ligado',av_off:'Avatar mudo',av_mute:'silenciar'},
 en:{nav_home:'Home',nav_about:'About',nav_skills:'Skills',nav_career:'Career (game)',nav_projects:'Projects',nav_edu:'Education',nav_contact:'Contact',avail_short:'Available',
 role:'Infrastructure Analyst · Microsoft 365 · Intune · Entra ID · Exchange Online · PowerShell · Ansible · Active Directory · WSUS · Linux',
 lead:'20 years keeping IT environments up and running. I manage Microsoft 365, Intune, WSUS and Active Directory, run Linux fleets at scale and turn manual processes into reliable automation — always with lab, pilot and rollback before production.',
@@ -652,7 +665,7 @@ edu_t:'Education, courses and languages',edu_g:'Degree',edu_deg:'Associate Degre
 ct_t:"Let's talk?",ct_s:'I am open to opportunities in Microsoft 365, Intune, endpoint management and infrastructure in São Paulo (on-site, hybrid or remote).',ct_mail:'Email',ct_send:'Send email',ct_copy:'Copy email',copied:'Email copied ✔',copyfail:"Couldn't copy — select the address above.",foot:'Built by KaLeK',
 noc:'🚨 NOC alerts:',missions:'missions',pick:'Pick a mission on the left',pickd:'Each stage is a company in my career. Missions show what I did there.',
 done:'completed',xpg:'XP',unlocked:'Achievement unlocked:',levelup:'Level up!',allclear:"Career 100% complete. How about we talk? 😄",resetq:'Game restarted.',
-yLang:'[pt: native, en: basic]',yMet:'proof + counter-proof',ok:'operational',demo:'live demo',repo:'Repository',site:'Open app',inter:'Shown in interviews',nav_hob:'Hobbies',hob_t:'Outside work',hob_s:'What recharges me — and where several of my projects came from. Click a card.',av_on:'Avatar on',av_off:'Avatar muted',av_mute:'mute'}};
+yLang:'[pt: native, en: basic]',yMet:'proof + counter-proof',ok:'operational',demo:'live demo',repo:'Repository',site:'Open app',inter:'Shown in interviews',nav_hob:'Hobbies',hob_p:'Find me in games',hob_t:'Outside work',hob_s:'What recharges me — and where several of my projects came from. Click a card.',av_on:'Avatar on',av_off:'Avatar muted',av_mute:'mute'}};
 const T=k=>I[L][k]||k;
 
 /* ---------- skills ---------- */
@@ -800,15 +813,52 @@ $('copy').onclick=async()=>{AV.say(CMAIL[L],'grin',true);try{await navigator.cli
 
 
 /* ---------- hobbies ---------- */
+const HIC={
+book:'<path d="M2 4h7a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.500H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.500H22z"/>',
+planet:'<circle cx="12" cy="12" r="6"/><path d="M6.5 9.500C3.5 9 2 9.5 2 10.800c0 2.4 5 5.2 11 6.200s9 .200 9-1.600c0-1-1.3-2.1-3.8-3.2"/>',
+sword:'<path d="M20 4l-1 4-9 9-3-3 9-9z"/><path d="M5 12l7 7"/><path d="M7.5 16.500L4 20"/>',
+flag:'<path d="M5 21V4"/><path d="M5 4h13l-2.5 4.500L18 13H5"/>',
+pc:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+pad:'<path d="M7 7h10a5 5 0 0 1 4.9 6l-.700 3.500a2.5 2.5 0 0 1-4.3 1.200L15 16H9l-1.9 1.700a2.5 2.5 0 0 1-4.3-1.200L2.1 13A5 5 0 0 1 7 7z"/><path d="M7 10v3M5.5 11.500h3M15.5 11h.010M18 12.500h.010"/>'};
+const hsvg=(n,c)=>`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${HIC[n]}</svg>`;
 const HOB=[
-{em:'📚',c:'#7c3aed',t:{pt:'HQs e mangás',en:'Comics & manga'},d:{pt:'HQ, mangá e webtoon desde sempre.',en:'Comics, manga and webtoons, always.'},st:{pt:'Sou leitor de HQ e mangá desde sempre. Foi lendo no tablet que nasceu o ComicXD: eu queria a leitura guiada que ninguém mais fazia de graça 📚',en:'I have always read comics and manga. ComicXD was born on my tablet: I wanted the guided reading nobody offered for free anymore 📚'}},
-{em:'🌌',c:'#2563eb',t:{pt:'Universo e cosmos',en:'Universe & cosmos'},d:{pt:'Astronomia, exoplanetas, cosmologia — amo tudo.',en:'Astronomy, exoplanets, cosmology — I love it all.'},st:{pt:'Amo tudo sobre o universo. Olhar pro cosmos me lembra que sempre tem mais coisa pra entender — igual troubleshooting 🌌',en:'I love everything about the universe. Looking at the cosmos reminds me there is always more to understand — just like troubleshooting 🌌'}},
-{em:'⚔️',c:'#dc2626',t:{pt:'Souls-likes',en:'Souls-likes'},d:{pt:'Meu gênero favorito: difícil, justo e recompensador.',en:'My favorite genre: hard, fair and rewarding.'},st:{pt:'Souls-like é igual incidente difícil: você morre, aprende o padrão, ajusta e vence. Desistir não é opção 😄',en:'A souls-like is like a hard incident: you die, learn the pattern, adjust and win. Giving up is not an option 😄'}},
-{em:'🏎️',c:'#ea580c',t:{pt:'Jogos de corrida',en:'Racing games'},d:{pt:'Para desligar a cabeça depois do plantão.',en:'To switch off after a long shift.'},st:{pt:'Depois de um dia cheio, nada como uns jogos de corrida pra desligar a cabeça 🏁',en:'After a busy day, nothing beats some racing games to switch off 🏁'}},
-{em:'🖥️',c:'#0d9488',t:{pt:'Jogos de PC',en:'PC gaming'},d:{pt:'Montar, otimizar e jogar no PC.',en:'Building, tuning and playing on PC.'},st:{pt:'Sou gamer de PC: gosto de otimizar a máquina até o último FPS. Dessa mania saiu o PulseHop 🎮',en:'I am a PC gamer: I like tuning the machine down to the last FPS. That habit gave birth to PulseHop 🎮'}}];
-HOB.push({em:'🕹️',c:'#1b2838',url:'https://steamcommunity.com/profiles/76561198006719728/',t:{pt:'Steam',en:'Steam'},d:{pt:'Meu perfil na Steam — passa lá e vem jogar comigo.',en:'My Steam profile — drop by and come play with me.'},st:{pt:'Esse é o meu perfil na Steam! Souls-likes, corrida e muita otimização de PC. Me adiciona e bora jogar 🕹️',en:'This is my Steam profile! Souls-likes, racing and lots of PC tuning. Add me and let us play 🕹️'}});
-function renderHobbies(){$('hobs').innerHTML=HOB.map((h,k)=>h.url?`<a class="hob" style="--hc:${h.c};text-decoration:none;color:inherit" href="${h.url}" target="_blank" rel="noopener" data-k="${k}"><span class="em">${h.em}</span><b>${tx(h.t)} ↗</b><span>${tx(h.d)}</span></a>`:`<button class="hob" style="--hc:${h.c}" data-k="${k}"><span class="em">${h.em}</span><b>${tx(h.t)}</b><span>${tx(h.d)}</span></button>`).join('');
- $('hobs').querySelectorAll('.hob').forEach(b=>b.onclick=()=>AV.say(tx(HOB[b.dataset.k].st),'grin',true))}
+{ic:'book',c:'#7c3aed',t:{pt:'HQs e mangás',en:'Comics & manga'},d:{pt:'HQ, mangá e webtoon desde sempre.',en:'Comics, manga and webtoons, always.'},st:{
+pt:['Sou leitor de HQ e mangá desde sempre. Foi lendo no tablet que nasceu o ComicXD.','Eu queria leitura guiada quadro a quadro de graça. Como não achei, fiz o ComicXD.','Só mais um capítulo. Todo leitor de mangá já prometeu isso.','HQ, mangá ou webtoon? Aqui entra tudo.','No ComicXD tem modo mangá e modo webtoon. Testar é a parte boa do trabalho.','Um bom quadro conta mais que uma página inteira de log.','Já li muitas HQs inteiras dizendo que era só teste. Era teste, juro.','Me indica uma boa HQ que eu te indico um bom mangá.'],
+en:['I have always read comics and manga. ComicXD was born while reading on my tablet.','I wanted free panel-by-panel guided reading. I could not find it, so I built ComicXD.','Just one more chapter. Every manga reader has promised that.','Comics, manga or webtoons? All of them are welcome here.','ComicXD has a manga mode and a webtoon mode. Testing is the fun part of the job.','One good panel says more than a whole page of logs.','I have read many whole comics saying it was just a test. It was a test, I swear.','Recommend me a good comic and I will recommend you a good manga.']}},
+{ic:'planet',c:'#2563eb',t:{pt:'Universo e cosmos',en:'Universe & cosmos'},d:{pt:'Astronomia, exoplanetas, cosmologia — amo tudo.',en:'Astronomy, exoplanets, cosmology — I love it all.'},st:{
+pt:['Amo tudo sobre o universo. Sempre tem mais coisa pra entender, igual troubleshooting.','Olhar pro cosmos coloca qualquer incidente em perspectiva.','Exoplanetas: mundos que a gente descobre por evidência. Meu tipo de investigação.','A luz de muita estrela é um log antigo que só chegou agora.','Na astronomia também vale a regra: sem prova, é só hipótese.','O universo está em expansão. Minha lista de coisas pra estudar também.','Latência de verdade é mandar mensagem pra uma sonda lá em Marte.','Cosmologia é a documentação que o universo não deixou pronta.'],
+en:['I love everything about the universe. There is always more to understand, like troubleshooting.','Looking at the cosmos puts any incident into perspective.','Exoplanets: worlds we find through evidence. My kind of investigation.','The light from many stars is an old log that only arrived now.','Astronomy follows the same rule: without proof, it is just a hypothesis.','The universe is expanding. So is my list of things to study.','Real latency is sending a message to a probe on Mars.','Cosmology is the documentation the universe did not write for us.']}},
+{ic:'sword',c:'#dc2626',t:{pt:'Souls-likes',en:'Souls-likes'},d:{pt:'Meu gênero favorito: difícil, justo e recompensador.',en:'My favorite genre: hard, fair and rewarding.'},st:{
+pt:['Souls-like é igual incidente difícil: você cai, aprende o padrão, ajusta e vence.','Você morreu. Ótimo, agora já tem mais evidência.','Chefe difícil se vence observando, não apertando tudo no desespero.','Desistir não é opção. Trocar de estratégia é.','Todo chefe tem um padrão. Todo erro também.','A fogueira é o meu ponto de restauração.','Rolar na hora certa vale mais que força bruta.','Difícil, justo e recompensador. Por isso é o meu favorito.'],
+en:['A souls-like is like a hard incident: you fall, learn the pattern, adjust and win.','You died. Great, now you have more evidence.','You beat a hard boss by watching, not by mashing buttons in panic.','Giving up is not an option. Changing strategy is.','Every boss has a pattern. So does every error.','The bonfire is my restore point.','Rolling at the right time beats brute force.','Hard, fair and rewarding. That is why it is my favorite.']}},
+{ic:'flag',c:'#ea580c',t:{pt:'Jogos de corrida',en:'Racing games'},d:{pt:'Para desligar a cabeça depois do plantão.',en:'To switch off after a long shift.'},st:{
+pt:['Depois de um dia cheio, nada como um jogo de corrida pra desligar a cabeça.','Aqui o único gargalo que eu aceito é a curva fechada.','Freia antes, acelera depois. Serve pra pista e pra mudança em produção.','Volta perfeita é igual deploy limpo: dá gosto de ver.','Bati na primeira curva. Ainda bem que tem reiniciar corrida.','Na pista não tem chamado, só bandeirada.','Ping alto em corrida online é pedir pra perder.','Só mais uma volta e eu paro. Talvez.'],
+en:['After a busy day, nothing beats a racing game to switch off.','Here the only bottleneck I accept is a tight corner.','Brake early, accelerate later. Works on track and on production changes.','A perfect lap is like a clean deploy: lovely to watch.','Crashed on the first corner. Good thing there is a restart button.','No tickets on the track, only the checkered flag.','High ping in an online race is asking to lose.','Just one more lap and I will stop. Maybe.']}},
+{ic:'pc',c:'#0d9488',t:{pt:'Jogos de PC',en:'PC gaming'},d:{pt:'Montar, otimizar e jogar no PC.',en:'Building, tuning and playing on PC.'},st:{
+pt:['Sou gamer de PC: gosto de otimizar a máquina até o último FPS.','Dessa mania de tirar latência saiu o PulseHop.','Travou? Antes de culpar o hardware, eu quero a prova.','Metade da diversão é jogar. A outra metade é configurar.','Driver novo, teste novo. E rollback pronto, claro.','Temperatura, clock e FPS: meu dashboard de fim de semana.','Gerenciar milhares de máquinas no trabalho e ainda mexer na minha em casa. Isso é amor.','O PC nunca está pronto. Sempre tem um ajuste.'],
+en:['I am a PC gamer: I like tuning the machine down to the last FPS.','That habit of cutting latency gave birth to PulseHop.','Crashed? Before blaming the hardware, I want proof.','Half the fun is playing. The other half is configuring.','New driver, new test. And a rollback ready, of course.','Temperature, clock and FPS: my weekend dashboard.','Managing thousands of machines at work and still tweaking mine at home. That is love.','A PC is never finished. There is always one more tweak.']}}];
+const PLAT=[
+{n:'Steam',c:'#1b2838',u:'K_a_l_e_K',url:'https://steamcommunity.com/profiles/76561198006719728/',st:{
+pt:['Esse é o meu perfil na Steam. Me adiciona e bora jogar!','Minha biblioteca da Steam é onde os souls-likes moram.','Promoção na Steam: o teste de autocontrole de todo gamer.','K_a_l_e_K na Steam. Pode mandar convite.'],
+en:['This is my Steam profile. Add me and let us play!','My Steam library is where the souls-likes live.','A Steam sale: every gamer\'s self-control test.','K_a_l_e_K on Steam. Send me an invite.']}},
+{n:'Xbox',c:'#107c10',u:'KaleK5555',url:'https://play.xbox.com/user/KaleK5555',st:{
+pt:['No Xbox eu sou o KaleK5555.','Bora um multiplayer no Xbox?','Conquista desbloqueada: você achou meu perfil do Xbox.','Controle na mão e problema de servidor só amanhã.'],
+en:['On Xbox I am KaleK5555.','Up for some Xbox multiplayer?','Achievement unlocked: you found my Xbox profile.','Controller in hand, server problems can wait until tomorrow.']}},
+{n:'PSN',c:'#003791',u:'K_a_l_e_K_',url:'https://psnprofiles.com/K_a_l_e_K_',st:{
+pt:['Na PSN é K_a_l_e_K_, com o underline no final.','Troféu bom é o que deu trabalho.','Quer ver meus troféus? Esse link leva direto.','Me adiciona na PSN e a gente combina uma partida.'],
+en:['On PSN it is K_a_l_e_K_, with the underscore at the end.','The best trophy is the one that took real work.','Want to see my trophies? This link takes you there.','Add me on PSN and we will set up a match.']}},
+{n:'Epic Games',c:'#1f1f1f',u:'K_a_l_e_K',url:'https://store.epicgames.com/u/94c6542c5c19475d88e858c4a74bd520',st:{
+pt:['K_a_l_e_K também na Epic.','Esse é o meu cantinho na Epic Games.','Jogo grátis da semana na Epic? Difícil ignorar.','Mais uma loja, mesmo apelido: KaLeK.'],
+en:['K_a_l_e_K on Epic too.','This is my corner on Epic Games.','The free game of the week on Epic? Hard to ignore.','Another store, same nickname: KaLeK.']}}];
+/* sorteio sem repetir: só repete depois que todas as frases do card saírem */
+const BAG=(()=>{let s={},last={};try{s=JSON.parse(localStorage.getItem(KEY+'-hobbag'))||{}}catch(e){}
+ return(id,n)=>{let q=(s[id]||[]).filter(i=>i<n);if(!q.length){q=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.random()*(i+1)|0;[q[i],q[j]]=[q[j],q[i]]}if(n>1&&q[q.length-1]===last[id])q.unshift(q.pop())}
+  const x=q.pop();last[id]=x;s[id]=q;try{localStorage.setItem(KEY+'-hobbag',JSON.stringify(s))}catch(e){}return x}})();
+const hsay=(id,h)=>AV.say(h.st[L][BAG(id,h.st[L].length)],['grin','wink','smile','think'][Math.random()*4|0],true);
+function renderHobbies(){$('hobs').innerHTML=HOB.map((h,k)=>`<button class="hob" style="--hc:${h.c}" data-k="${k}">${hsvg(h.ic,'ic')}<b>${tx(h.t)}</b><span>${tx(h.d)}</span></button>`).join('');
+ $('plats').innerHTML=PLAT.map((p,k)=>`<a class="plat" style="--hc:${p.c}" href="${p.url}" target="_blank" rel="noopener" data-k="${k}"><span class="ph2">${hsvg('pad','')}${p.n}</span><span class="pb"><b>${p.u}</b><span>${L==='pt'?'Ver perfil':'View profile'} ↗</span></span></a>`).join('');
+ $('hobs').querySelectorAll('.hob').forEach(b=>b.onclick=()=>hsay('h'+b.dataset.k,HOB[b.dataset.k]));
+ $('plats').querySelectorAll('.plat').forEach(a=>a.onclick=()=>hsay('p'+a.dataset.k,PLAT[a.dataset.k]))}
 
 /* ---------- avatar ---------- */
 const MAIN=document.querySelector('main');const AV=(()=>{const el=$('av'),bub=$('bub'),bt=$('bubT'),bd=$('buddy');let muted=false,timer,typ,big=false,seen=new Set();
