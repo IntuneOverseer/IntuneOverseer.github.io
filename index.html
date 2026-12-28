@@ -609,7 +609,7 @@ footer{margin-left:var(--side);padding:24px clamp(18px,4vw,56px);border-top:1px 
   </div>
 </section>
 </main>
-<footer><span>© 2026 William Santos (KaLeK) · <span data-i="foot">Desenvolvido por KaLeK</span></span><span class="mono">v0.6.14 · <span class="p" style="color:var(--green)">$</span> exit 0</span></footer>
+<footer><span>© 2026 William Santos (KaLeK) · <span data-i="foot">Desenvolvido por KaLeK</span></span><span class="mono">v0.6.15 · <span class="p" style="color:var(--green)">$</span> exit 0</span></footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -700,7 +700,7 @@ const REL={};
 function dlBtn(p){const R=p.rel&&REL[p.rel.r];const href=R?R.url:p.dl;const lab=tx(p.dlL).replace('{v}',R?R.v:(L==='pt'?'a última versão':'the latest version'));return `<a class="dl" href="${href}" target="_blank" rel="noopener">⬇ ${lab}</a>`}
 function dl2Btn(p){return (p.dl2||[]).filter(d=>!d.lang||d.lang===L).map(d=>{const R=p.rel&&REL[p.rel.r];const href=(R&&R.x&&R.x[d.k])||d.fb||p.dl;return `<a href="${href}" target="_blank" rel="noopener">⬇ ${tx(d.L)}</a>`}).join('')}
 function loadRel(){PROJ.forEach(p=>{if(!p.rel)return;const key='rel:'+p.rel.r;let c=null;try{c=JSON.parse(localStorage.getItem(key)||'null')}catch(e){}
-if(c&&c.url&&Date.now()-c.t<3600000){REL[p.rel.r]=c;return}
+if(c&&c.url&&Date.now()-c.t<300000){REL[p.rel.r]=c;return}
 fetch('https://api.github.com/repos/'+p.rel.r+'/releases/latest',{headers:{Accept:'application/vnd.github+json'}}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{const a=(j.assets||[]).find(x=>new RegExp(p.rel.re,'i').test(x.name));const u=a&&a.browser_download_url;if(!u||!j.tag_name||u.indexOf('https://github.com/'+p.rel.r+'/releases/download/')!==0)return;const o={t:Date.now(),v:/^\d/.test(j.tag_name)?'v'+j.tag_name:j.tag_name,url:u,x:{}};(p.dl2||[]).forEach(d=>{const q=(j.assets||[]).find(y=>new RegExp(d.re,'i').test(y.name));if(q&&q.browser_download_url.indexOf('https://github.com/'+p.rel.r+'/releases/download/')===0)o.x[d.k]=q.browser_download_url});REL[p.rel.r]=o;try{localStorage.setItem(key,JSON.stringify(o))}catch(e){}renderProjects()}).catch(()=>{})})}
 function renderProjects(){$('projs').innerHTML=PROJ.map((p,k)=>`<article class="proj" style="--pc:${p.c}" data-k="${k}" tabindex="0"><div class="top"><span class="em">${p.em}</span><h3>${p.n}</h3><span class="lab">${p.lab?tx(p.lab):(p.inter?T('demo'):'open source')}</span></div><p>${tx(p.d)}</p><div class="acts">${p.repo?`<a href="${p.repo}" target="_blank" rel="noopener">🐙 ${T('repo')}</a>`:''}${p.site?`<a href="${p.site}" target="_blank" rel="noopener">▶ ${p.siteL?tx(p.siteL):T('site')}</a>`:''}${p.dl?dlBtn(p):''}${dl2Btn(p)}${p.inter?`<a href="#contato">🎥 ${T('inter')}</a>`:''}</div>${p.dlN?`<small class="dln">${tx(p.dlN)}</small>`:''}</article>`).join('')}
 
