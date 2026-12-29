@@ -1,29 +1,11 @@
-# William Santos · KaLeK — Portfólio
+# William Santos · KaLeK — Portfólio / Portfolio
 
-Site pessoal: **https://intuneoverseer.github.io**
+Site: **https://intuneoverseer.github.io**
+Versão anterior (carreira em formato de jogo, PT/EN) / Previous version (career as a game, PT/EN): https://intuneoverseer.github.io/antigo/
 
-Analista de Infraestrutura · Microsoft 365 · Intune · WSUS · Linux · Automação.
-A carreira é apresentada como um jogo: cada empresa é uma fase e cada missão mostra, com uma animação, o que eu fazia.
+## v0.7.0
+PT: Novo visual em preto e branco, no estilo currículo: foto, contato, QR code, linha do tempo com rolagem, skills, projetos e certificados.
+EN: New black and white resume-style design: photo, contact, QR code, scrollable timeline, skills, projects and certificates.
 
-- Página única (`index.html`), sem build e sem dependências além das fontes do Google Fonts.
-- Português e inglês (botão PT/EN).
-- Tema claro, menu lateral, funciona em computador e celular.
-- O progresso do jogo fica salvo só no navegador de quem visita.
-
-As animações são ilustrativas: nomes, números de tela e servidores são fictícios. Nenhum dado interno de empresa é exibido.
-
-## Como atualizar
-Edite o `index.html` e faça commit/push no branch `main`. O GitHub Pages publica sozinho em 1 a 2 minutos.
-
-## Como reverter
-`git revert HEAD` e `git push`. O site volta para a versão anterior.
-
----
-
-# William Santos · KaLeK — Portfolio
-
-Personal site: **https://intuneoverseer.github.io**
-
-Infrastructure Analyst · Microsoft 365 · Intune · WSUS · Linux · Automation. My career is shown as a game: each company is a stage and each mission shows, with an animation, what I did. Single `index.html`, Portuguese and English, light theme. Animations are illustrative; no internal company data is shown.
-
-Developed by KaLeK · v0.4.1
+## Como reverter / How to revert
+`cp antigo/index.html index.html`, commit e push (a cópia tem a tag noindex; remova essa linha). Ou / Or: `git checkout v0.6.17 -- index.html README.md`.
