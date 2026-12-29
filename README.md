@@ -8,4 +8,4 @@ PT: Novo visual em preto e branco, no estilo currículo: foto, contato, QR code,
 EN: New black and white resume-style design: photo, contact, QR code, scrollable timeline, skills, projects and certificates.
 
 ## Como reverter / How to revert
-`cp antigo/index.html index.html`, commit e push (a cópia tem a tag noindex; remova essa linha). Ou / Or: `git checkout v0.6.17 -- index.html README.md`.
+`cp antigo/index.html index.html`, commit e push (a cópia tem a tag noindex; remova essa linha). Ou / Or: `git checkout b69d3a6 -- index.html README.md`.
