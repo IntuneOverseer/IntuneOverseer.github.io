@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-t="claro">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>MSWIKI - demonstração de novo visual</title>
+<meta name="claude:search" content="Demonstração de novo visual para um site de notícias de tecnologia em formato de jornal. Tem tema claro e escuro, busca por título, categorias e ajuste do tamanho da letra.">
+<style>
+:root{--bg:#fff;--card:#fff;--tx:#111418;--mu:#55606d;--ln:#e3e7ec;--ac:#0a5fd1;--sh:0 8px 24px rgba(10,20,40,.10);font-size:18px}
+html[data-t=escuro]{--bg:#101114;--card:#1b1d22;--tx:#f4f5f7;--mu:#b4bbc6;--ln:#2d3138;--ac:#62a8ff;--sh:0 8px 24px rgba(0,0,0,.45)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}
+button{background:none;border:1px solid var(--ln);border-radius:10px;padding:.45rem .8rem;cursor:pointer;white-space:nowrap}
+button:hover{border-color:var(--ac)}button:active{transform:scale(.96)}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.w{max-width:1180px;margin:auto;padding:0 1rem}
+header{border-bottom:1px solid var(--ln)}
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.5rem;padding-top:.8rem;padding-bottom:.8rem}
+.top>div:last-child{justify-self:end;display:flex;gap:.4rem}.top>button{justify-self:start}
+.logo{display:block;width:min(420px,86vw)}.logo svg{display:block;width:100%;height:auto}
+.logo text{font-family:Arial,sans-serif;font-style:italic}.nm{font-size:104px;font-weight:700;fill:#00a3ee}.sl{font-size:27px;fill:#0068a3}
+html[data-t=escuro] .nm{fill:#33bbff}html[data-t=escuro] .sl{fill:#cfeaff}
+nav{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center;padding-top:.3rem;padding-bottom:.7rem}
+nav button{border-color:transparent;font-weight:700}
+nav button[aria-pressed=true]{background:var(--ac);color:var(--bg)}
+nav input{margin-left:auto;background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:.45rem .8rem;min-width:0;width:16rem;max-width:100%}
+.grid{display:grid;gap:1.6rem;margin-top:1.6rem}
+.hero{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:repeat(3,minmax(0,1fr))}
+.c{display:block;text-align:left;border:0;padding:0;white-space:normal;border-radius:14px}
+.im{display:block;position:relative;aspect-ratio:5/3;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#0a3f8f,#0a7bd1);box-shadow:var(--sh)}
+.im b{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:1.8rem}
+.im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .25s}
+.c:hover img{transform:scale(1.04)}.c:hover h3{color:var(--ac)}
+.tx{display:block;padding:.7rem .2rem}
+.k{display:block;color:var(--ac);font-weight:800;font-size:.85rem;text-transform:uppercase}
+h3{font-family:Georgia,"Times New Roman",serif;font-size:1.3rem;line-height:1.3;overflow-wrap:anywhere}
+.hero .tx{position:relative;margin:-2.2rem 1rem 0 0;background:var(--card);border-radius:12px;padding:.9rem 1rem;box-shadow:var(--sh)}
+.hero h3{font-size:1.9rem}
+h2{margin-top:2.6rem;border-bottom:3px solid var(--tx);font-size:1.5rem}
+article{max-width:720px;margin:1.6rem auto}
+article h1{font-family:Georgia,serif;font-size:2.3rem;line-height:1.2;margin:.4rem 0 1.2rem}
+article p{font-size:1.15rem;line-height:1.8;margin-top:1.2rem}
+article a{color:var(--ac)}
+.previa{font-size:1.15rem;line-height:1.8;margin-top:1.4rem;white-space:pre-line;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:10}
+.previa.vazia{color:var(--mu)}
+.mais a{display:block;text-align:center;background:var(--ac);color:var(--bg);font-weight:800;border-radius:12px;padding:.9rem 1rem;box-shadow:var(--sh)}
+.aviso{background:#ffd200;color:#111418;text-align:center;font-weight:700;padding:.4rem 1rem}.aviso a{color:#111418;text-decoration:underline}
+footer{margin-top:3rem;border-top:1px solid var(--ln);padding:1.4rem 0 2rem;color:var(--mu)}
+.ler{display:block;margin-top:1.2rem;font-weight:700}
+.barra{display:none}
+body.leitura>header,body.leitura>footer,body.leitura .ler,body.leitura .volta{display:none}
+body.leitura.branco{--bg:#fff;--card:#fff;--tx:#16181c;--mu:#55606d;--ln:#dfe3e8;--ac:#0a5fd1;color:var(--tx)}
+body.leitura.sepia{--bg:#f6efdf;--card:#fbf6ea;--tx:#33291c;--mu:#6b5d48;--ln:#d9ccb0;--ac:#8a4b08;color:var(--tx)}
+body.leitura.escuro{--bg:#15161a;--card:#1f2126;--tx:#e6e3dc;--mu:#b4bbc6;--ln:#353942;--ac:#7db6ff;color:var(--tx)}
+body.leitura .barra{display:flex;flex-wrap:wrap;gap:.4rem;position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--ln);padding:.7rem 0;margin-bottom:1.6rem}
+.barra button[data-f=sepia]{margin-left:0}.barra .sair{margin-right:auto;font-weight:700}
+.barra button[aria-pressed=true]{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+body.leitura article{max-width:40rem;margin-top:0;padding-bottom:3rem}
+body.leitura article h1,body.leitura .previa{font-family:Georgia,"Times New Roman",serif}
+body.leitura .previa{font-size:var(--lt,1.3rem);line-height:1.85}
+@media(min-width:821px){#menu{visibility:hidden}}
+@media(max-width:820px){.hero,.row{grid-template-columns:minmax(0,1fr)}.hero h3{font-size:1.5rem}.top{grid-template-columns:1fr 1fr}.logo{grid-column:1/-1;grid-row:1}nav input{width:100%;margin:0}nav:not(.on){display:none}article h1{font-size:1.8rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="aviso" role="note">Demonstração de novo visual. Não é o site oficial. <a href="https://mswiki.com.br/" target="_blank" rel="noopener">Ir para o MSWIKI</a></div>
+ <div class="w top">
+  <button id="menu" aria-expanded="false">☰ Menu</button>
+  <a class="logo" href="#" id="logo" aria-label="MSwiki, compartilhando conhecimento"><svg viewBox="0 0 560 160"><circle cx="80" cy="80" r="80" fill="#00a3ee"/><g stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"><path d="M72 46H90L108 67H160"/><path d="M50 80H160"/><path d="M85 114H94L108 93H160"/></g><g stroke="#fff" stroke-width="6"><circle cx="61" cy="46" r="11" fill="#0b3d91"/><circle cx="38" cy="80" r="11" fill="#ffd200"/><circle cx="74" cy="114" r="11" fill="#0aa82e"/></g><text class="nm" x="172" y="100" textLength="370" lengthAdjust="spacingAndGlyphs">MSwiki</text><path d="M175 122Q340 100 545 112Q350 112 175 122Z" fill="#ffd200"/><text class="sl" x="180" y="150" textLength="355" lengthAdjust="spacingAndGlyphs">Compartilhando conhecimento</text></svg></a>
+  <div><button id="fonte" aria-label="Aumentar a letra">A+</button><button id="tema">Escuro</button></div>
+ </div>
+ <nav class="w" id="nav" aria-label="Categorias"><input id="busca" type="search" placeholder="Buscar notícia" aria-label="Buscar notícia"></nav>
+</header>
+<main class="w" id="main"></main>
+<footer><div class="w">Demonstração de novo visual, v0.2.1. Não é o site oficial. Títulos e imagens: mswiki.com.br.</div></footer>
+<script>
+const P=[{"u": "https://mswiki.com.br/windows-11-build-26340-10032-novidades/", "t": "Windows 11 Build 26340.10032: veja as novidades", "i": "https://mswiki.com.br/wp-content/uploads/2026/11/Windows11_Insider_Experimental_Build_26340.10032_500x300_safezone.png", "c": "Windows 11"}, {"u": "https://mswiki.com.br/windows-11-23h2-fim-suporte-atualizar/", "t": "Windows 11 23H2: fim do suporte e como atualizar", "i": "https://mswiki.com.br/wp-content/uploads/2026/11/mswiki-windows-11-23h2-fim-suporte-500x300-1.png", "c": "Windows 11"}, {"u": "https://mswiki.com.br/windows-11-bloqueio-remoto-intune/", "t": "Windows 11 ganha bloqueio remoto pelo Intune. Saiba mais.", "i": "https://mswiki.com.br/wp-content/uploads/2026/11/mswiki-windows-11-remote-lock-thumbnail-500x300-1.png", "c": "Intune"}, {"u": "https://mswiki.com.br/microsoft-testa-desligar-windows-11-pelo-celular-phone-link/", "t": "Microsoft testa recurso para desligar o Windows 11 pelo celular", "i": "https://mswiki.com.br/wp-content/uploads/2026/08/Desligar-PC-Pelo-Celular-Phone-Link.jpg", "c": "Windows 11"}, {"u": "https://mswiki.com.br/por-que-3d-pinball-sumiu-windows-bug-64-bits/", "t": "Por que o 3D Pinball sumiu do Windows (O bug dos 64 bits)", "i": "https://mswiki.com.br/wp-content/uploads/2026/08/3D-PinBall-Windows.jpg", "c": "Windows 11"}, {"u": "https://mswiki.com.br/como-usar-copilot-direto-mensagem-microsoft-teams/", "t": "Como usar o Copilot direto na mensagem do Microsoft Teams", "i": "https://mswiki.com.br/wp-content/uploads/2026/09/Pergunte-Ao-Copilot-Capa.jpg", "c": "Copilot"}, {"u": "https://mswiki.com.br/etherrat-microsoft-teams-falso-suporte-ti/", "t": "Golpe no Microsoft Teams: criminosos fingem ser suporte de TI para instalar o EtherRAT nas máquinas das vítimas", "i": "https://mswiki.com.br/wp-content/uploads/2026/07/Microsoft-Teams-Fake-IT-Support.jpg", "c": "Segurança"}, {"u": "https://mswiki.com.br/outlook-falha-espaco-artemis-ii-surface-pro/", "t": "Outlook Falha no Espaço: Comandante da Artemis II Pede Suporte de TI", "i": "https://mswiki.com.br/wp-content/uploads/2026/04/outlook_space_bug_500x300.png", "c": "Copilot"}, {"u": "https://mswiki.com.br/como-mudar-tecla-enter-microsoft-teams-nova-linha/", "t": "Como alterar o comportamento da tecla Enter no Microsoft Teams", "i": "https://mswiki.com.br/wp-content/uploads/2026/03/Microsoft-Teams-Tecla-Enter-Nova-Linha.png", "c": "Copilot"}, {"u": "https://mswiki.com.br/fim-suporte-microsoft-2026/", "t": "Fim do suporte Microsoft 2026: Windows 11 24H2, Office 2021 e mais", "i": "https://mswiki.com.br/wp-content/uploads/2026/01/Fim-de-Suporte-de-Produtos-Microsoft-2026.png", "c": "Copilot"}, {"u": "https://mswiki.com.br/exchange-server-2013-configurando-um-relay-permissao-para-um-servidor-retransmitir-mensagens/", "t": "Exchange Server 2013 – Configurando um relay (permissão para um servidor ou ip retransmitir mensagens)", "i": "https://mswiki.com.br/wp-content/uploads/2013/06/perimeter-smtp-relay-server-setup.jpg", "c": "Servidores"}, {"u": "https://mswiki.com.br/exchange-server-2013-habilitando-o-debug-do-exchange-server-2013/", "t": "Exchange Server 2013 – Habilitando o debug do Exchange Server 2013", "i": "https://mswiki.com.br/wp-content/uploads/2013/06/debug-copy.gif", "c": "Servidores"}, {"u": "https://mswiki.com.br/exchange-server-2013-desativando-owa-webmail-para-um-determinado-usuario-ou-grupo/", "t": "Exchange Server 2013 – Desativando OWA (Webmail) para um determinado usuário ou grupo", "i": "https://mswiki.com.br/wp-content/uploads/2013/06/owa_login_2.jpg", "c": "Servidores"}, {"u": "https://mswiki.com.br/exchange-server-2013-atualizando-a-global-address-list/", "t": "Exchange Server 2013 – Atualizando a Global Address List", "i": "https://mswiki.com.br/wp-content/uploads/2013/05/GlobalAddressList.jpg", "c": "Servidores"}, {"u": "https://mswiki.com.br/windows-server-2012-r2-hyper-v-como-verificar-qual-o-host-fisico-de-uma-vm/", "t": "Windows Server 2012 R2 – Hyper-v – Como verificar qual o host físico de uma VM", "i": "https://mswiki.com.br/wp-content/uploads/2014/07/tech-hypervisor_orig.png", "c": "Servidores"}, {"u": "https://mswiki.com.br/windows-server-2012-r2-hyper-v-3-0-conhecendo-e-configurando-o-sr-iov/", "t": "Windows Server 2012 R2 – Hyper-v 3.0 – Conhecendo e configurando o SR-IOV", "i": "https://mswiki.com.br/wp-content/uploads/2013/12/Hyper-V-SR-IOV.jpg", "c": "Servidores"}, {"u": "https://mswiki.com.br/windows-server-2012-r2-hyper-v-3-0-conhecendo-e-configurando-o-dhcp-guard-e-router-guard/", "t": "Windows Server 2012 R2 – Hyper-v 3.0 – Conhecendo e configurando o DHCP GUARD e ROUTER GUARD", "i": "https://mswiki.com.br/wp-content/uploads/2013/12/Hyper-V-DHCP_Guard.jpg", "c": "Servidores"}, {"u": "https://mswiki.com.br/windows-server-2012-r2-hyper-v-3-0-backup-e-restore-de-maquina-virtual-com-windows-server-backup/", "t": "Windows Server 2012 R2 – Hyper-v 3.0 – Backup e Restore de máquina virtual com Windows Server Backup", "i": "https://mswiki.com.br/wp-content/uploads/2013/12/Hyper-V-Backup_Restore_VM.jpg", "c": "Servidores"}, {"u": "https://mswiki.com.br/windows-server-2012-r2-hyper-v-3-0-reconectando-um-disco-pai-em-uma-maquina-virtual/", "t": "Windows Server 2012 R2 – Hyper-v 3.0 – Reconectando um disco pai em uma máquina virtual", "i": "https://mswiki.com.br/wp-content/uploads/2013/10/Hyper-V-VirtualDisk.jpg", "c": "Servidores"}, {"u": "https://mswiki.com.br/anthropic-academy-cursos-gratuitos-claude-ia/", "t": "Anthropic Academy: conheça os cursos gratuitos e oficiais do Claude IA", "i": "https://mswiki.com.br/wp-content/uploads/2026/06/Anthropic-Academy.jpg", "c": "Tecnologia"}, {"u": "https://mswiki.com.br/certificacao-tecnica-ou-faculdadepos-graduacao/", "t": "Certificação técnica ou Faculdade/Pós-Graduação?", "i": "https://mswiki.com.br/wp-content/uploads/2016/07/iStock_000014377944Large-940x341.jpg", "c": "Tecnologia"}, {"u": "https://mswiki.com.br/plataforma-top-de-cursos-e-treinamentos-de-ti-para-o-seu-crescimento-profissional/", "t": "Plataforma TOP de cursos e treinamentos de TI para o seu crescimento profissional.", "i": "https://mswiki.com.br/wp-content/uploads/2016/07/Sucesso_Edit02.fw_-e1469395394375.jpg", "c": "Tecnologia"}, {"u": "https://mswiki.com.br/acesso-full-por-3-meses-plataforma-pluralsight/", "t": "Acesso full por 3 meses à plataforma Pluralsight. A melhor plataforma de cursos técnicos.", "i": "https://mswiki.com.br/wp-content/uploads/2016/07/Pluralsight-review-Feature_1290x688_MS-e1468904629868.jpg", "c": "Tecnologia"}, {"u": "https://mswiki.com.br/sites-com-diversos-cursos-online-gratuitos/", "t": "Sites com diversos cursos online gratuitos!  :)", "i": "https://mswiki.com.br/wp-content/uploads/2016/02/Charlotte-Business-Telephone-System-copy-1024x600.jpg", "c": "Tecnologia"}, {"u": "https://mswiki.com.br/analise-exposicao-rede-movimentacao-lateral-nuvem-wiz/", "t": "Análise de exposição de rede e movimentação lateral com Wiz", "i": "https://mswiki.com.br/wp-content/uploads/2026/09/wiz_security_graph_500x300.png", "c": "Segurança"}, {"u": "https://mswiki.com.br/detectar-gerenciar-segredos-expostos-nuvem-wiz/", "t": "Como detectar e gerenciar segredos expostos na nuvem com o Wiz", "i": "https://mswiki.com.br/wp-content/uploads/2026/09/wiz_secret_findings_500x300.png", "c": "Segurança"}, {"u": "https://mswiki.com.br/demonstracao-wiz-identificar-corrigir-riscos-iam/", "t": "Demonstração Wiz: Como identificar e corrigir riscos de IAM", "i": "https://mswiki.com.br/wp-content/uploads/2026/09/wiz_identity_security_clean_500x300.png", "c": "Segurança"}, {"u": "https://mswiki.com.br/detectar-riscos-identidade-nuvem-wiz-iam/", "t": "Detectar e mitigar riscos de identidade na nuvem com o Wiz (conceito)", "i": "https://mswiki.com.br/wp-content/uploads/2026/09/wiz_identity_cloud_risks_500x300_final.png", "c": "Segurança"}, {"u": "https://mswiki.com.br/microsoft-confirma-kb5120998-quebra-mouse-windows-11/", "t": "Microsoft confirma: KB5120998 quebra mouse no Windows 11", "i": "https://mswiki.com.br/wp-content/uploads/2026/08/Captura-de-tela-2026-08-30-165757.png", "c": "Windows 11"}, {"u": "https://mswiki.com.br/novo-truque-multitarefa-windows-11-janelas/", "t": "Novo truque de multitarefa no Windows 11 organiza suas janelas", "i": "https://mswiki.com.br/wp-content/uploads/2026/08/Windows11_PowerToys_WindowHopper_500x300.png", "c": "Windows 11"}, {"u": "https://mswiki.com.br/novos-controles-privacidade-windows-11-desktop/", "t": "Microsoft testa novos controles de privacidade no Windows 11", "i": "https://mswiki.com.br/wp-content/uploads/2026/08/Windows11_Privacidade_500x300.png", "c": "Windows 11"}, {"u": "https://mswiki.com.br/hackers-exploram-falha-sharepoint-rce/", "t": "Hackers exploram falha crítica no SharePoint (RCE)", "i": "https://mswiki.com.br/wp-content/uploads/2026/08/Hackers_exploram_falha_critica_SharePoint_RCE.png", "c": "Segurança"}, {"u": "https://mswiki.com.br/como-ativar-novo-indicador-mouse-windows-11-vivetool/", "t": "Como Ativar o Novo Indicador de Mouse no Windows 11 26H2 Build 26340.9233", "i": "https://mswiki.com.br/wp-content/uploads/2026/08/Windows-11-26H2-Build-26340_9233-Novo-Indicador-Mouse-Moderno.png", "c": "Windows 11"}, {"u": "https://mswiki.com.br/windows-11-26h2-abrir-apps-maximizados-automaticamente/", "t": "Windows 11 26H2 vai abrir apps maximizados automaticamente", "i": "https://mswiki.com.br/wp-content/uploads/2026/08/Abrir-APPs-Maximizados-Automaticamente-Capa-Site.png", "c": "Windows 11"}, {"u": "https://mswiki.com.br/barra-de-tarefas-movel-windows-11-25h2/", "t": "Barra de tarefas móvel no Windows 11: como instalar e usar", "i": "https://mswiki.com.br/wp-content/uploads/2026/08/Windows11_25H2_Barra_Tarefas_Movel_500x300.png", "c": "Windows 11"}, {"u": "https://mswiki.com.br/menu-contexto-personalizavel-windows-11-26h2/", "t": "Menu de contexto personalizável chega ao Windows 11 26H2", "i": "https://mswiki.com.br/wp-content/uploads/2026/08/Novo-Menu-Contexto-Windows11-26H2-Build-26340_9212.png", "c": "Windows 11"}, {"u": "https://mswiki.com.br/gpt-5-6-cyber-openai-modelo-ciberseguranca/", "t": "GPT-5.6-Cyber: a IA “de ataque” da OpenAI para segurança", "i": "https://mswiki.com.br/wp-content/uploads/2026/08/GPT-56-Cyber.jpg", "c": "Segurança"}, {"u": "https://mswiki.com.br/microsoft-aposenta-senha-de-imagem-windows-11/", "t": "Microsoft aposenta a senha de imagem do Windows: entenda", "i": "https://mswiki.com.br/wp-content/uploads/2026/08/Windows-11-Senha-Por-Imagem.jpg", "c": "Windows 11"}, {"u": "https://mswiki.com.br/wsus-falha-sincronizacao-microsoft-julho-2026/", "t": "WSUS com falha de sincronização: Microsoft confirma e corrige", "i": "https://mswiki.com.br/wp-content/uploads/2026/07/Problema-Sync-WSUS.png", "c": "Servidores"}, {"u": "https://mswiki.com.br/windows-monitorar-consumo-internet/", "t": "Windows 10 – Monitorando o que está consumindo a sua internet", "i": "https://mswiki.com.br/wp-content/uploads/2020/04/Monitorando-Consumo-Internet.jpg", "c": "Windows 11"}, {"u": "https://mswiki.com.br/configurando-e-desativando-pagefile/", "t": "Configurando, movendo e desativando o pagefile", "i": "https://mswiki.com.br/wp-content/uploads/2017/10/ConfigPageFile.jpg", "c": "Servidores"}, {"u": "https://mswiki.com.br/visao-geral-pagefile-sys/", "t": "Visão geral sobre pagefile.sys", "i": "https://mswiki.com.br/wp-content/uploads/2017/10/PageFile-01.jpg", "c": "Servidores"}, {"u": "https://mswiki.com.br/windows-server-2016-promovendo-ad/", "t": "Windows Server 2016 – Promovendo servidor a controlador de domínio", "i": "https://mswiki.com.br/wp-content/uploads/2017/01/dca_querylogons.jpg", "c": "Servidores"}, {"u": "https://mswiki.com.br/windows-server-2016-instalacao/", "t": "Windows Server 2016 – Instalação passo-a-passo", "i": "https://mswiki.com.br/wp-content/uploads/2016/12/Windows10-144-e1481685491735.jpg", "c": "Servidores"}, {"u": "https://mswiki.com.br/windows-server-2016sobre-o-licenciamento/", "t": "Windows Server 2016 – Informações sobre licenciamento e preços", "i": "https://mswiki.com.br/wp-content/uploads/2016/12/svr-2016-grd-01-e1480650565370.jpg", "c": "Servidores"}, {"u": "https://mswiki.com.br/melhores-praticas-wsus-win-update/", "t": "Melhores práticas de WSUS e Windows Update", "i": "https://mswiki.com.br/wp-content/uploads/2016/10/Capa-WSUS.jpg", "c": "Servidores"}, {"u": "https://mswiki.com.br/evento-melhores-praticas-wsus/", "t": "Evento sobre melhores práticas de WSUS e Windows Update", "i": "https://mswiki.com.br/wp-content/uploads/2016/10/Evento-WSUS-e1476677134351.jpg", "c": "Servidores"}],$=id=>document.getElementById(id),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let cat='Capa',q='',sz=18,fundo='',lt=1.3;
+const img=p=>`<span class="im"><b>${p.c}</b><img src="${esc(p.i)}" alt="" loading="lazy" onerror="this.remove()"></span>`;
+const card=p=>`<a class="c" href="#n${P.indexOf(p)}">${img(p)}<span class="tx"><span class="k">${p.c}</span><h3>${esc(p.t)}</h3></span></a>`;
+const grid=(l,c)=>`<div class="grid ${c}">${l.map(card).join('')}</div>`;
+async function previa(p){
+ const el=$('previa'),slug=p.u.split('/').filter(Boolean).pop();
+ let t='';
+ try{
+  const r=await fetch('https://mswiki.com.br/wp-json/wp/v2/posts?_fields=content&slug='+encodeURIComponent(slug));
+  const d=await r.json(),doc=new DOMParser().parseFromString(d[0].content.rendered,'text/html');
+  t=[...doc.body.querySelectorAll(':scope>p,:scope>ul>li,:scope>ol>li')].map(e=>e.textContent.trim()).filter(Boolean).slice(0,12).join('\n');
+ }catch(e){}
+ if(!el.isConnected)return;
+ el.classList.toggle('vazia',!t);
+ el.textContent=t||'O começo desta matéria não pôde ser carregado aqui. Use o botão abaixo para ler no site.';
+}
+function pintar(f){
+ const b=document.body;fundo=f;b.classList.remove('branco','sepia','escuro');b.classList.add(f);
+ b.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===f));
+}
+function leitura(on){
+ const b=document.body;b.classList.toggle('leitura',on);
+ if(on)pintar(fundo||document.documentElement.dataset.t==='escuro'&&'escuro'||'branco');else b.classList.remove('branco','sepia','escuro');
+ scrollTo(0,0);
+}
+function ligar(){
+ $('ler').onclick=()=>leitura(true);$('sair').onclick=()=>leitura(false);
+ document.querySelectorAll('[data-f]').forEach(x=>x.onclick=()=>pintar(x.dataset.f));
+ const tam=d=>{lt=Math.min(1.9,Math.max(1.1,lt+d));$('main').style.setProperty('--lt',lt+'rem')};
+ $('menos').onclick=()=>tam(-.15);$('maisletra').onclick=()=>tam(.15);tam(0);
+}
+function draw(){
+ leitura(false);
+ const m=location.hash.match(/^#n(\d+)$/),p=m&&P[+m[1]];
+ if(p){$('main').innerHTML=`<article><div class="barra" role="toolbar" aria-label="Modo leitura"><button class="sair" id="sair">✕ Sair da leitura</button><button id="menos" aria-label="Diminuir a letra">A−</button><button id="maisletra" aria-label="Aumentar a letra">A+</button><button data-f="branco">Branco</button><button data-f="sepia">Sépia</button><button data-f="escuro">Escuro</button></div><a class="volta" href="#">← Voltar para a capa</a><span class="k">${p.c}</span><h1>${esc(p.t)}</h1><button class="ler" id="ler">📖 Modo leitura</button>${img(p)}<div class="previa" id="previa" aria-live="polite">Carregando o começo da matéria…</div><p class="mais"><a href="${esc(p.u)}" target="_blank" rel="noopener">Continuar lendo no MSWIKI →</a></p></article>`;scrollTo(0,0);ligar();previa(p);return}
+ const l=P.filter(p=>(cat==='Capa'||p.c===cat)&&p.t.toLowerCase().includes(q));
+ let h=l.length?grid(l.slice(0,2),'hero')+grid(l.slice(2,cat==='Capa'&&!q?8:99),'row'):'<p style="margin-top:2rem">Nenhuma notícia encontrada.</p>';
+ if(cat==='Capa'&&!q)for(const c of ['Windows 11','Segurança','Copilot','Servidores']){const x=P.filter(p=>p.c===c&&!l.slice(0,8).includes(p)).slice(0,3);if(x.length)h+=`<h2>${c}</h2>`+grid(x,'row')}
+ $('main').innerHTML=h;
+}
+const go=()=>{if(location.hash)location.hash='';draw()};
+for(const c of ['Capa',...new Set(P.map(p=>p.c))]){const b=document.createElement('button');b.textContent=c;b.setAttribute('aria-pressed',c===cat);b.onclick=()=>{cat=c;$('nav').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));go()};$('nav').insertBefore(b,$('busca'))}
+$('busca').oninput=e=>{q=e.target.value.trim().toLowerCase();go()};
+$('menu').onclick=()=>$('menu').setAttribute('aria-expanded',$('nav').classList.toggle('on'));
+$('nav').classList.add('on');if(innerWidth<=820)$('nav').classList.remove('on');
+$('tema').onclick=()=>{const d=document.documentElement,e=d.dataset.t==='claro';d.dataset.t=e?'escuro':'claro';$('tema').textContent=e?'Claro':'Escuro'};
+$('fonte').onclick=()=>{sz=sz>=22?18:sz+2;document.documentElement.style.fontSize=sz+'px'};
+addEventListener('hashchange',draw);addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('leitura'))leitura(false)});draw();
+</script>
+</body></html>
