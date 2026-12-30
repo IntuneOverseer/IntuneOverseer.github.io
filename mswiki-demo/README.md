@@ -1,11 +1,11 @@
-# MSWIKI: demonstração de novo visual (v0.3.1)
+# MSWIKI: demonstração de novo visual (v0.3.2)
 
 Proposta visual para o [MSWIKI](https://mswiki.com.br/). **Não é o site oficial.** Títulos, imagens e textos pertencem ao MSWIKI.
 Tem visual de jornal, temas claro e escuro, busca, categorias, prévia de 10 linhas e modo leitura (branco, sépia, escuro).
 
-**Novidade na v0.3.1:** card da newsletter fixo à esquerda, sem cobrir as notícias (no celular, no final da página). O botão leva ao site oficial.
+**Novidade na v0.3.2:** o card da newsletter aparece só quando uma matéria é aberta, à direita, sem cobrir o texto (no celular, no final da matéria). O botão leva ao site oficial.
 
-<img src="newsletter-v0.3.1.png" alt="Card da newsletter" width="270">
+<img src="newsletter-v0.3.2.png" alt="Card da newsletter" width="270">
 
 **Na v0.3.0:** menu lateral em gaveta (**☰ Menu**), com ícones, grupo Microsoft, busca e tema. Ao escolher um assunto, abre o grupo de notícias.
 
@@ -22,12 +22,12 @@ Abrir: https://intuneoverseer.github.io/mswiki-demo/
 
 ---
 
-# MSWIKI: redesign demo (v0.3.1)
+# MSWIKI: redesign demo (v0.3.2)
 
 A visual proposal for [MSWIKI](https://mswiki.com.br/). **This is not the official site.** Titles, images and text belong to MSWIKI.
 Newspaper layout, light and dark themes, search, categories, 10-line preview and reading mode (white, sepia, dark).
 
-**New in v0.3.1:** newsletter card fixed on the left, never covering the news (at the bottom of the page on phones). The button opens the official site.
+**New in v0.3.2:** the newsletter card shows only when a story is open, on the right, never covering the text (at the end of the story on phones). The button opens the official site.
 
 **In v0.3.0:** side drawer menu (**☰ Menu**) with icons, a Microsoft group, search and theme toggle. Picking a topic opens that group of stories (screenshots above).
 
