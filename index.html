@@ -19,6 +19,19 @@ a{color:var(--blue)}button{font:inherit;cursor:pointer}
 h2{font-size:1.6rem;margin:0 0 .3rem;letter-spacing:-.01em}.kick{font:600 .78rem "JetBrains Mono",monospace;color:var(--blue);letter-spacing:.08em;text-transform:uppercase;margin:0 0 .4rem}
 .sub{color:var(--muted);margin:0 0 1.4rem;max-width:62ch}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.cosmo{position:relative;flex:none;margin:auto 0 0;padding:12px 12px 13px;border-radius:14px;overflow:hidden;color:#fff;text-align:center;background:linear-gradient(135deg,#0b1030,#2a1a66 55%,#0e4a7a);box-shadow:var(--sh)}
+.cosmo svg{position:absolute;inset:0;width:100%;height:100%}
+.cosmo circle{fill:#fff;animation:pisca 3s ease-in-out infinite}
+.cosmo .meteoro{position:absolute;top:8px;left:-40px;width:36px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff);transform:rotate(18deg);opacity:0;animation:meteoro 7s linear infinite}
+.cosmo p{position:relative;margin:0;font-size:.82rem;line-height:1.4;font-weight:600;animation:surge 1.2s ease-out both}
+.cosmo+.lang{margin-top:8px}
+@keyframes pisca{50%{opacity:.15}}
+@keyframes surge{from{opacity:0;transform:translateY(8px)}}
+@keyframes meteoro{0%{opacity:0;transform:translate(0,0) rotate(18deg)}4%{opacity:1}20%,100%{opacity:0;transform:translate(260px,84px) rotate(18deg)}}
+@media (prefers-reduced-motion:reduce){.cosmo circle,.cosmo p,.cosmo .meteoro{animation:none}}
+@media (max-width:900px),(max-height:699px){.cosmo{display:none}.cosmo+.lang{margin-top:auto}}
+@media (max-width:900px){.lang button{padding:3px 6px}}
 </style>
 </head>
 <body>
@@ -33,8 +46,8 @@ h2{font-size:1.6rem;margin:0 0 .3rem;letter-spacing:-.01em}.kick{font:600 .78rem
 .nav a svg{width:20px;height:20px;flex:none}
 .nav a:hover{background:var(--bg);color:var(--ink)}
 .nav a.on{background:var(--blue-s);color:var(--blue);font-weight:600}
-.lang{display:flex;gap:4px;background:var(--bg);border-radius:10px;padding:4px;margin-top:auto}
-.lang button{flex:1;border:0;background:transparent;padding:7px 0;border-radius:7px;font-weight:600;font-size:.82rem;color:var(--muted)}
+.lang{display:flex;gap:2px;align-self:center;flex:none;background:var(--bg);border-radius:8px;padding:2px;margin-top:8px}
+.lang button{border:0;background:transparent;padding:3px 10px;border-radius:6px;font-weight:600;font-size:.72rem;color:var(--muted);cursor:pointer}
 .lang button.on{background:var(--card);color:var(--blue);box-shadow:var(--sh)}
 .side .cv{display:flex;align-items:center;gap:12px;flex:none;margin-top:2px;padding:10px 12px;border-radius:10px;color:var(--muted);font-weight:500;font-size:.93rem;text-decoration:none}
 @media (max-height:720px){.side .nav a{padding-top:7px;padding-bottom:7px}}
@@ -156,6 +169,7 @@ section{padding:64px clamp(18px,4vw,56px);max-width:1180px}
     <a href="#contato" data-sec="contato" title="Contato"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-i="nav_contact">Contato</span></a>
   </nav>
   <a class="cv" id="cvBtn" href="curriculo-william-santos.pdf" download title="Baixar currículo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg><span data-i="cv">Baixar currículo</span></a>
+  <div class="cosmo"><svg aria-hidden="true"><circle cx="8%" cy="14%" r="1.2" style="animation-delay:0s"/><circle cx="22%" cy="82%" r="0.9" style="animation-delay:0.7s"/><circle cx="37%" cy="9%" r="0.8" style="animation-delay:1.4s"/><circle cx="58%" cy="90%" r="1.1" style="animation-delay:0.3s"/><circle cx="73%" cy="12%" r="1" style="animation-delay:2.1s"/><circle cx="91%" cy="30%" r="1.3" style="animation-delay:1s"/><circle cx="94%" cy="78%" r="0.8" style="animation-delay:1.8s"/><circle cx="5%" cy="55%" r="0.8" style="animation-delay:2.4s"/><circle cx="80%" cy="88%" r="0.9" style="animation-delay:0.5s"/><circle cx="50%" cy="5%" r="0.7" style="animation-delay:2.7s"/></svg><i class="meteoro" aria-hidden="true"></i><p id="frase"></p></div>
   <div class="lang" role="group" aria-label="Idioma / Language"><button id="lPT" class="on">PT</button><button id="lEN">EN</button></div>
   <div class="status"><i class="dot"></i><span data-i="avail_short">Disponível</span></div>
 </aside>
@@ -615,7 +629,7 @@ footer{margin-left:var(--side);padding:24px clamp(18px,4vw,56px);border-top:1px 
   </div>
 </section>
 </main>
-<footer><span>© 2026 William Santos (KaLeK) · <span data-i="foot">Desenvolvido por KaLeK</span></span><span class="mono">v0.10.2 · <span class="p" style="color:var(--green)">$</span> exit 0</span></footer>
+<footer><span>© 2026 William Santos (KaLeK) · <span data-i="foot">Desenvolvido por KaLeK</span></span><span class="mono">v0.10.3 · <span class="p" style="color:var(--green)">$</span> exit 0</span></footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -994,6 +1008,24 @@ $('cdlg').addEventListener('close',()=>{delete $('cdlg').dataset.k});
 ['lPT','lEN'].forEach(id=>{const e=$(id);if(e)new MutationObserver(render).observe(e,{attributes:true,attributeFilter:['class']})});
 render();setTimeout(render,1200);
 })();
+</script>
+<script>
+/* frase do universo: muda a cada visita e acompanha PT/EN */
+(()=>{const F=[
+['O universo levou bilhões de anos para criar estrelas. Grandes coisas levam tempo.','The universe took billions of years to make stars. Great things take time.'],
+['Toda estrela nasce da pressão. Siga firme.','Every star is born under pressure. Stay strong.'],
+['A luz de hoje saiu da estrela há muito tempo. Seu esforço também vai chegar.','Starlight travels long before it arrives. So will your effort.'],
+['Até a noite mais escura está cheia de estrelas.','Even the darkest night is full of stars.'],
+['Foguete só sobe porque não desiste na hora mais pesada.','A rocket rises by pushing through its heaviest moment.'],
+['Quem estuda hoje abre a órbita de amanhã.','Study today, and you chart tomorrow\'s orbit.'],
+['Cada passo pequeno move você no universo.','Every small step moves you across the universe.'],
+['Vencedor é quem recomeça a cada amanhecer.','A winner is someone who starts again every sunrise.'],
+['Há um universo de oportunidades. Uma delas tem o seu nome.','There is a universe of opportunities. One has your name on it.'],
+['Constância é a gravidade dos vencedores.','Consistency is the gravity of winners.']];
+let i=Math.floor(Math.random()*F.length);
+try{const u=+localStorage.getItem('frase');if(i===u)i=(i+1)%F.length;localStorage.setItem('frase',i)}catch{}
+const p=document.getElementById('frase'),h=document.documentElement,por=()=>p.textContent=F[i][h.lang.startsWith('en')?1:0];
+por();new MutationObserver(por).observe(h,{attributeFilter:['lang']});})();
 </script>
 </body>
 </html>
