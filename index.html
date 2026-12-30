@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<script>try{const t=localStorage.getItem("tema");if(t==="areia"||t==="noite")document.documentElement.dataset.tema=t}catch{}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>William Santos · Infraestrutura · Intune · M365 · Automação</title>
 <meta name="description" content="Portfólio de William Santos (KaLeK) — 20 anos em TI: Microsoft 365, Intune, WSUS, Active Directory, Linux e automação. Carreira em formato de jogo.">
@@ -20,10 +21,10 @@ h2{font-size:1.6rem;margin:0 0 .3rem;letter-spacing:-.01em}.kick{font:600 .78rem
 .sub{color:var(--muted);margin:0 0 1.4rem;max-width:62ch}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
-.cosmo{position:relative;flex:none;margin:auto 0 0;padding:12px 12px 13px;border-radius:14px;overflow:hidden;color:#fff;text-align:center;background:linear-gradient(135deg,#0b1030,#2a1a66 55%,#0e4a7a);box-shadow:var(--sh)}
+.cosmo{position:relative;flex:none;margin:auto 0 0;padding:12px 12px 13px;border-radius:14px;overflow:hidden;color:var(--ink);text-align:center;background:var(--blue-s);border:1px solid color-mix(in srgb,var(--blue) 28%,transparent)}
 .cosmo svg{position:absolute;inset:0;width:100%;height:100%}
-.cosmo circle{fill:#fff;animation:pisca 3s ease-in-out infinite}
-.cosmo .meteoro{position:absolute;top:8px;left:-40px;width:36px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff);transform:rotate(18deg);opacity:0;animation:meteoro 7s linear infinite}
+.cosmo circle{fill:var(--blue);opacity:.45;animation:pisca 3s ease-in-out infinite}
+.cosmo .meteoro{position:absolute;top:8px;left:-40px;width:36px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--blue));transform:rotate(18deg);opacity:0;animation:meteoro 7s linear infinite}
 .cosmo p{position:relative;margin:0;font-size:.82rem;line-height:1.4;font-weight:600;animation:surge 1.2s ease-out both}
 .cosmo+.lang{margin-top:8px}
 @keyframes pisca{50%{opacity:.15}}
@@ -32,6 +33,36 @@ h2{font-size:1.6rem;margin:0 0 .3rem;letter-spacing:-.01em}.kick{font:600 .78rem
 @media (prefers-reduced-motion:reduce){.cosmo circle,.cosmo p,.cosmo .meteoro{animation:none}}
 @media (max-width:900px),(max-height:699px){.cosmo{display:none}.cosmo+.lang{margin-top:auto}}
 @media (max-width:900px){.lang button{padding:3px 6px}}
+
+.rod{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px;flex:none}
+.rod .lang{margin-top:0}.cosmo+.rod{margin-top:8px}
+.temas{display:flex;gap:2px}
+.temas button{width:22px;height:22px;padding:4px;border:0;background:transparent;border-radius:50%;cursor:pointer}
+.temas i{display:block;width:14px;height:14px;border-radius:50%;background:var(--c);border:1px solid #94a3b8}
+.temas button.on i{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--blue)}
+@media (max-width:900px){.rod{flex-direction:column}.temas{flex-direction:column}}
+@media (max-width:900px),(max-height:699px){.cosmo+.rod{margin-top:auto}}
+
+/* tema Areia: tons quentes */
+html[data-tema="areia"]{--bg:#f6f1e8;--card:#fffdf8;--ink:#2b2118;--muted:#5f5245;--line:#e6dccb;--blue:#9a4a1c;--blue-s:#f6e6d8;--violet-s:#f3ead2;--sh:0 1px 2px rgba(70,45,20,.07),0 8px 24px rgba(70,45,20,.07)}
+html[data-tema="areia"] body::before{background-image:radial-gradient(rgba(154,74,28,.11) 1px,transparent 1.2px)}
+html[data-tema="areia"] .btn.pri:hover{background:#7c3a14}
+html[data-tema="areia"] .tags span{color:#7c3a14}
+
+/* tema Noite: escuro */
+html[data-tema="noite"]{color-scheme:dark;--bg:#0f1520;--card:#171f2e;--ink:#e8edf5;--muted:#aab5c7;--line:#2b374b;--blue:#7fb0ff;--blue-s:#1d2c4b;--teal:#2dd4bf;--green:#4ade80;--green-s:#12301f;--amber:#fbbf24;--amber-s:#33260f;--red:#f87171;--violet:#b197fc;--violet-s:#282149;--sh:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3)}
+html[data-tema="noite"] body::before{background-image:radial-gradient(rgba(127,176,255,.12) 1px,transparent 1.2px)}
+html[data-tema="noite"] .scene{color:#8fb4e8}
+html[data-tema="noite"] .btn.pri,html[data-tema="noite"] .run{background:#2563eb;color:#fff}
+html[data-tema="noite"] .chip,html[data-tema="noite"] .tags span{color:var(--ink)}
+html[data-tema="noite"] :is(.badge,.ok,.proj .lab,.alert.done,.a-list div.fx em){color:#86efac}
+html[data-tema="noite"] :is(.noc,.alert,.stage,.a-list div,.a-steps div,.a-tun .box,.a-rings b,.a-lock .u){background:var(--card)}
+html[data-tema="noite"] .tile.sel{background:color-mix(in srgb,var(--c) 14%,var(--card))}
+html[data-tema="noite"] .a-steps div.on{background:color-mix(in srgb,var(--c) 18%,var(--card))}
+html[data-tema="noite"] .toast{background:#e8edf5;color:#0f172a}
+html[data-tema="noite"] #certificados :is(.seal,.tags span),html[data-tema="noite"] .cdlg .seal{background:#282149;color:#c4b5fd}
+html[data-tema="noite"] #certificados .cert :is(.ck,.cgo),html[data-tema="noite"] .cdlg :is(.kick,h4){color:#c4b5fd}
+html[data-tema="noite"] #certificados .cmini :is(.ck,.cl){color:#7cc4ff}
 </style>
 </head>
 <body>
@@ -170,7 +201,7 @@ section{padding:64px clamp(18px,4vw,56px);max-width:1180px}
   </nav>
   <a class="cv" id="cvBtn" href="curriculo-william-santos.pdf" download title="Baixar currículo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg><span data-i="cv">Baixar currículo</span></a>
   <div class="cosmo"><svg aria-hidden="true"><circle cx="8%" cy="14%" r="1.2" style="animation-delay:0s"/><circle cx="22%" cy="82%" r="0.9" style="animation-delay:0.7s"/><circle cx="37%" cy="9%" r="0.8" style="animation-delay:1.4s"/><circle cx="58%" cy="90%" r="1.1" style="animation-delay:0.3s"/><circle cx="73%" cy="12%" r="1" style="animation-delay:2.1s"/><circle cx="91%" cy="30%" r="1.3" style="animation-delay:1s"/><circle cx="94%" cy="78%" r="0.8" style="animation-delay:1.8s"/><circle cx="5%" cy="55%" r="0.8" style="animation-delay:2.4s"/><circle cx="80%" cy="88%" r="0.9" style="animation-delay:0.5s"/><circle cx="50%" cy="5%" r="0.7" style="animation-delay:2.7s"/></svg><i class="meteoro" aria-hidden="true"></i><p id="frase"></p></div>
-  <div class="lang" role="group" aria-label="Idioma / Language"><button id="lPT" class="on">PT</button><button id="lEN">EN</button></div>
+  <div class="rod"><div class="lang" role="group" aria-label="Idioma / Language"><button id="lPT" class="on">PT</button><button id="lEN">EN</button></div><div class="temas" role="group" aria-label="Tema / Theme"><button type="button" data-t="claro" title="Tema Claro / Light theme" aria-label="Tema Claro / Light theme" style="--c:#e8efff"><i></i></button><button type="button" data-t="areia" title="Tema Areia / Sand theme" aria-label="Tema Areia / Sand theme" style="--c:#d9a066"><i></i></button><button type="button" data-t="noite" title="Tema Noite / Night theme" aria-label="Tema Noite / Night theme" style="--c:#17233b"><i></i></button></div></div>
   <div class="status"><i class="dot"></i><span data-i="avail_short">Disponível</span></div>
 </aside>
 
@@ -629,7 +660,7 @@ footer{margin-left:var(--side);padding:24px clamp(18px,4vw,56px);border-top:1px 
   </div>
 </section>
 </main>
-<footer><span>© 2026 William Santos (KaLeK) · <span data-i="foot">Desenvolvido por KaLeK</span></span><span class="mono">v0.10.3 · <span class="p" style="color:var(--green)">$</span> exit 0</span></footer>
+<footer><span>© 2026 William Santos (KaLeK) · <span data-i="foot">Desenvolvido por KaLeK</span></span><span class="mono">v0.11.0 · <span class="p" style="color:var(--green)">$</span> exit 0</span></footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -1010,6 +1041,9 @@ render();setTimeout(render,1200);
 })();
 </script>
 <script>
+/* temas */
+(()=>{const h=document.documentElement,B=[...document.querySelectorAll('.temas button')],marca=()=>B.forEach(b=>{const on=b.dataset.t===(h.dataset.tema||'claro');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+B.forEach(b=>b.onclick=()=>{if(b.dataset.t==='claro')delete h.dataset.tema;else h.dataset.tema=b.dataset.t;try{localStorage.setItem('tema',b.dataset.t)}catch{}marca()});marca()})();
 /* frase do universo: muda a cada visita e acompanha PT/EN */
 (()=>{const F=[
 ['O universo levou bilhões de anos para criar estrelas. Grandes coisas levam tempo.','The universe took billions of years to make stars. Great things take time.'],
