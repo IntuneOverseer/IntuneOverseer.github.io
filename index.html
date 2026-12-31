@@ -544,11 +544,29 @@ section{padding:64px clamp(18px,4vw,56px);max-width:1180px}
 .cdlg .btns{margin-top:1.4rem}
 @media (max-width:900px){#certificados .cert-grid.mini{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:800px){#certificados .cert-grid{grid-template-columns:1fr}}
+/* v0.12 certificados com foto (Claude Academy) */
+#certificados .ac-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:.8rem}
+#certificados .ac{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;transition:transform .18s,border-color .18s}
+#certificados .ac:hover{transform:translateY(-3px);border-color:#d97757}
+#certificados .ac-img{display:block;padding:12px 12px 0;border:0;background:none;cursor:zoom-in}
+#certificados .ac-img img{display:block;width:100%;height:auto;border-radius:10px}
+#certificados .ac-tx{padding:12px 16px 16px}
+#certificados .ac .ck{margin:0;color:#a8492b}
+#certificados .ac h3{font-size:1.05rem;margin:.35rem 0 .15rem}
+#certificados .ac-go{display:inline-block;margin-top:6px;color:#a8492b;font-weight:600;font-size:.88rem}
+html[data-tema="noite"] #certificados .ac :is(.ck,.ac-go){color:#f0a488}
+.acdlg{border:0;padding:10px;border-radius:16px;background:var(--card);color:var(--ink);width:min(860px,94vw);box-shadow:0 24px 60px rgba(15,23,42,.35)}
+.acdlg::backdrop{background:rgba(15,23,42,.65)}
+.acdlg img{display:block;width:100%;height:auto;border-radius:10px}
+.acdlg button{display:block;margin:10px 0 0 auto}
+@media (max-width:800px){#certificados .ac-grid{grid-template-columns:1fr}}
 </style>
 <section id="certificados">
   <p class="kick" id="cKick">// ls ~/certificados</p>
   <h2 id="cTitle">Certificados e cursos</h2>
   <p class="sub" id="cSub">Cursos online concluídos. Clique em um cartão para ver o que aprendi e como usei na prática.</p>
+  <p class="grp" id="cG0">CLAUDE ACADEMY · ANTHROPIC</p>
+  <div class="ac-grid" id="cAc"></div>
   <p class="grp" id="cG1">UDEMY</p>
   <div class="cert-grid" id="cGrid"></div>
   <p class="grp" id="cG2">DELL TECHNOLOGIES</p>
@@ -660,7 +678,7 @@ footer{margin-left:var(--side);padding:24px clamp(18px,4vw,56px);border-top:1px 
   </div>
 </section>
 </main>
-<footer><span>© 2026 William Santos (KaLeK) · <span data-i="foot">Desenvolvido por KaLeK</span></span><span class="mono">v0.11.0 · <span class="p" style="color:var(--green)">$</span> exit 0</span></footer>
+<footer><span>© 2026 William Santos (KaLeK) · <span data-i="foot">Desenvolvido por KaLeK</span></span><span class="mono">v0.12.0 · <span class="p" style="color:var(--green)">$</span> exit 0</span></footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -960,6 +978,7 @@ document.querySelectorAll('main section[id]').forEach(s=>io.observe(s));
 loadRel();renderAll();
 })();
 </script>
+<dialog class="acdlg" id="acdlg"><img id="acImg" alt=""><button type="button" class="btn" id="acX">Fechar</button></dialog>
 <dialog class="cdlg" id="cdlg" aria-labelledby="cdT"><div class="cd-in"><div class="cd-h"><span class="seal" id="cdS"></span><div><p class="kick" id="cdK" style="margin:0"></p><h3 id="cdT"></h3><p class="cd-m" id="cdM"></p></div></div><div class="cd-b" id="cdB"></div><div class="btns"><a class="btn pri" id="cdA" target="_blank" rel="noopener"></a><button class="btn sec" id="cdX" type="button"></button></div></div></dialog>
 <script>
 (()=>{
@@ -984,6 +1003,10 @@ const C=[
  l:{pt:'Comunicar com clareza e firmeza, sem gerar conflito.',en:'Communicating clearly and firmly without creating conflict.'},
  p:{pt:'Atendimento a usuários, escalonamento de chamados e contato com fornecedores.',en:'Supporting users, escalating tickets and dealing with vendors.'}}
 ];
+/* Claude Academy: para um novo certificado, salvar a imagem em img/certificados/ e somar uma linha aqui */
+const A=[
+{n:'Claude 101',img:'img/certificados/claude-101.png',d:{pt:'31 de dezembro de 2026',en:'December 31, 2026'},u:'https://academy.claude.com/verify/fd6d6b2f557b36cf5460679a29fa3c4d'}
+];
 const D=[
 {n:'Windows Server 2012',u:'https://pt.scribd.com/doc/218373205/Certificado-Windows-Server-2012'},
 {n:'Microsoft Hyper-V',u:'https://pt.scribd.com/doc/218225783/Certificado-Microsoft-Hyper-V'},
@@ -992,8 +1015,8 @@ const D=[
 {n:'Storage consolidation',u:null}
 ];
 const I={
-pt:{kick:'// ls ~/certificados',t:'Certificados e cursos',s:'Cursos online concluídos. Clique em um cartão para ver o que aprendi e como usei na prática.',g2n:'Cursos online gratuitos que a Dell oferecia ao público na época.',cert:'Certificado',det:'Ver detalhes →',learn:'O que aprendi',prac:'Como me ajudou na prática',open:'Ver certificado ↗',close:'Fechar',nolink:'Sem link público',idl:'ID do certificado',nav:'Certificados'},
-en:{kick:'// ls ~/certificates',t:'Certificates and courses',s:'Completed online courses. Click a card to see what I learned and how I used it in practice.',g2n:'Free online courses that Dell once offered to the public.',cert:'Certificate',det:'See details →',learn:'What I learned',prac:'How it helped me in practice',open:'View certificate ↗',close:'Close',nolink:'No public link',idl:'Certificate ID',nav:'Certificates'}
+pt:{kick:'// ls ~/certificados',t:'Certificados e cursos',s:'Cursos online concluídos. Clique em um cartão para ver o que aprendi e como usei na prática.',g2n:'Cursos online gratuitos que a Dell oferecia ao público na época.',cert:'Certificado',badge:'Selo de conclusão',ver:'Verificar certificado ↗',zoom:'Ampliar certificado',det:'Ver detalhes →',learn:'O que aprendi',prac:'Como me ajudou na prática',open:'Ver certificado ↗',close:'Fechar',nolink:'Sem link público',idl:'ID do certificado',nav:'Certificados'},
+en:{kick:'// ls ~/certificates',t:'Certificates and courses',s:'Completed online courses. Click a card to see what I learned and how I used it in practice.',g2n:'Free online courses that Dell once offered to the public.',cert:'Certificate',badge:'Course completion badge',ver:'Verify certificate ↗',zoom:'Enlarge certificate',det:'See details →',learn:'What I learned',prac:'How it helped me in practice',open:'View certificate ↗',close:'Close',nolink:'No public link',idl:'Certificate ID',nav:'Certificates'}
 };
 const $=id=>document.getElementById(id);
 const lang=()=>($('lEN')&&$('lEN').classList.contains('on'))?'en':'pt';
@@ -1002,6 +1025,17 @@ function render(){
  const L=lang(),T=I[L];
  $('cKick').textContent=T.kick;$('cTitle').textContent=T.t;$('cSub').textContent=T.s;$('cG2n').textContent=T.g2n;
  document.querySelectorAll('[data-cnav]').forEach(e=>{e.textContent=T.nav});
+ const ac=$('cAc');ac.textContent='';
+ A.forEach(a=>{
+  const el=mk('article','ac'),b=mk('button','ac-img'),im=mk('img'),tx=mk('div','ac-tx');
+  const alt=a.n+' · William Santos · Claude Academy';
+  b.type='button';b.setAttribute('aria-label',T.zoom+': '+a.n);
+  im.src=a.img;im.alt=alt;im.width=719;im.height=490;im.loading='lazy';b.append(im);
+  b.addEventListener('click',()=>{$('acImg').src=a.img;$('acImg').alt=alt;$('acX').textContent=T.close;$('acdlg').showModal()});
+  const l=mk('a','ac-go',T.ver);l.href=a.u;l.target='_blank';l.rel='noopener';
+  tx.append(mk('p','ck',T.badge+' · Claude Academy'),mk('h3',null,a.n),mk('p','cm',a.d[L]),l);
+  el.append(b,tx);ac.append(el);
+ });
  const g=$('cGrid');g.textContent='';
  C.forEach((c,i)=>{
   const b=mk('button','cert');b.type='button';b.dataset.k=i;
@@ -1034,6 +1068,8 @@ function fill(i){
 }
 $('cGrid').addEventListener('click',e=>{const b=e.target.closest('.cert');if(!b)return;fill(+b.dataset.k);$('cdlg').showModal()});
 $('cdX').addEventListener('click',()=>$('cdlg').close());
+$('acX').addEventListener('click',()=>$('acdlg').close());
+$('acdlg').addEventListener('click',e=>{if(e.target===$('acdlg'))$('acdlg').close()});
 $('cdlg').addEventListener('click',e=>{if(e.target===$('cdlg'))$('cdlg').close()});
 $('cdlg').addEventListener('close',()=>{delete $('cdlg').dataset.k});
 ['lPT','lEN'].forEach(id=>{const e=$(id);if(e)new MutationObserver(render).observe(e,{attributes:true,attributeFilter:['class']})});
